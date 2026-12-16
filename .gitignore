@@ -1,0 +1,14 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Gizli / bilgisayara özel ayarlar
+.env
+
+# SUMO koşu çıktıları
+output/
+
+# Editör
+.vscode/
+.idea/
