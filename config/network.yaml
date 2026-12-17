@@ -1,0 +1,26 @@
+# Yol ağı ayarları. Başka bir bölgeye geçmek için bu dosya değiştirilir.
+name: bagdat
+osm:
+  url: https://overpass-api.de/api/interpreter
+  # güney enlem, batı boylam, kuzey enlem, doğu boylam
+  bbox: [40.9638, 29.0655, 40.9692, 29.0746]
+  road_types: [primary, secondary, tertiary, residential, unclassified]
+files:
+  osm: simulation/network/bagdat.osm
+  net: simulation/network/bagdat.net.xml
+  types: simulation/network/urban_types.typ.xml   # şehir içi hız sınırları
+# Harita kenarında yarım kalan, kontrol edilmeyecek ışıklar
+ignored_signals: ["455860506"]
+# Ana yol; diğer kollar yan yol sayılır
+main_road: Bağdat Caddesi
+# Kontrol edilen kavşaklar, trafiğin akış sırasıyla
+junctions:
+  - id: noyan
+    name: Bağdat Cd. - Abdül Kadir Noyan Sk.
+    signal: cluster_13058087535_254013279
+  - id: ethem_efendi
+    name: Bağdat Cd. - Ethem Efendi Cd.
+    signal: "455860508"
+  - id: iskele
+    name: Bağdat Cd. - Caddebostan İskele Sk.
+    signal: cluster_2434635741_455860510

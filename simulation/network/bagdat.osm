@@ -1,0 +1,887 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="Overpass API 0.7.62.11 87bfad18">
+<note>The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.</note>
+<meta osm_base="2026-12-17T20:36:21Z"/>
+
+  <node id="254013157" lat="40.9615879" lon="29.0708672"/>
+  <node id="254013279" lat="40.9648475" lon="29.0724337">
+    <tag k="highway" v="traffic_signals"/>
+    <tag k="traffic_signals" v="signal"/>
+  </node>
+  <node id="448779469" lat="40.9664329" lon="29.0783946"/>
+  <node id="448779470" lat="40.9669120" lon="29.0772395"/>
+  <node id="448779472" lat="40.9689162" lon="29.0732998"/>
+  <node id="448779473" lat="40.9703429" lon="29.0705945"/>
+  <node id="455855502" lat="40.9669704" lon="29.0681855"/>
+  <node id="455855503" lat="40.9639331" lon="29.0652006"/>
+  <node id="455860482" lat="40.9681377" lon="29.0639465"/>
+  <node id="455860502" lat="40.9685888" lon="29.0652452">
+    <tag k="highway" v="traffic_signals"/>
+    <tag k="traffic_signals" v="traffic_lights"/>
+  </node>
+  <node id="455860506" lat="40.9695134" lon="29.0721336">
+    <tag k="highway" v="traffic_signals"/>
+    <tag k="traffic_signals" v="signal"/>
+  </node>
+  <node id="455860508" lat="40.9660964" lon="29.0699396">
+    <tag k="highway" v="traffic_signals"/>
+    <tag k="traffic_signals" v="traffic_lights"/>
+  </node>
+  <node id="455860510" lat="40.9671514" lon="29.0678479"/>
+  <node id="455860512" lat="40.9714093" lon="29.0714901"/>
+  <node id="455860514" lat="40.9713755" lon="29.0716411"/>
+  <node id="455860516" lat="40.9718502" lon="29.0720275"/>
+  <node id="455860522" lat="40.9697715" lon="29.0676053"/>
+  <node id="455860526" lat="40.9701952" lon="29.0666951"/>
+  <node id="455860527" lat="40.9680773" lon="29.0712272"/>
+  <node id="455860529" lat="40.9693581" lon="29.0684932"/>
+  <node id="455860533" lat="40.9679798" lon="29.0686066"/>
+  <node id="455860614" lat="40.9652834" lon="29.0767682"/>
+  <node id="455860615" lat="40.9658604" lon="29.0730526"/>
+  <node id="455860619" lat="40.9668159" lon="29.0737023"/>
+  <node id="455860620" lat="40.9682052" lon="29.0746471">
+    <tag k="highway" v="traffic_signals"/>
+    <tag k="traffic_signals" v="traffic_lights"/>
+  </node>
+  <node id="455860627" lat="40.9672308" lon="29.0765372"/>
+  <node id="455860628" lat="40.9697259" lon="29.0738129"/>
+  <node id="455860629" lat="40.9674873" lon="29.0723924"/>
+  <node id="455860630" lat="40.9655134" lon="29.0710941"/>
+  <node id="455860674" lat="40.9655910" lon="29.0761790"/>
+  <node id="455860695" lat="40.9643488" lon="29.0705245"/>
+  <node id="455860697" lat="40.9644414" lon="29.0732237"/>
+  <node id="455860698" lat="40.9632170" lon="29.0722517"/>
+  <node id="455860699" lat="40.9636364" lon="29.0683047"/>
+  <node id="455860718" lat="40.9668105" lon="29.0664724"/>
+  <node id="455860719" lat="40.9675700" lon="29.0670899"/>
+  <node id="455860720" lat="40.9661620" lon="29.0659115"/>
+  <node id="455860721" lat="40.9657007" lon="29.0668740"/>
+  <node id="564181348" lat="40.9689317" lon="29.0694093"/>
+  <node id="1571171525" lat="40.9653596" lon="29.0713966"/>
+  <node id="1757661831" lat="40.9640959" lon="29.0667369"/>
+  <node id="1757661849" lat="40.9641222" lon="29.0671205"/>
+  <node id="1757661855" lat="40.9635532" lon="29.0659549"/>
+  <node id="2244437459" lat="40.9625625" lon="29.0717201"/>
+  <node id="2244437476" lat="40.9630690" lon="29.0693845"/>
+  <node id="2244437492" lat="40.9639341" lon="29.0728136"/>
+  <node id="2244437500" lat="40.9640322" lon="29.0739154"/>
+  <node id="2244437511" lat="40.9650584" lon="29.0747684"/>
+  <node id="2244437514" lat="40.9654412" lon="29.0694913"/>
+  <node id="2244437518" lat="40.9663147" lon="29.0785719"/>
+  <node id="2244437529" lat="40.9663357" lon="29.0674491"/>
+  <node id="2371737094" lat="40.9649530" lon="29.0679434"/>
+  <node id="2371737095" lat="40.9655726" lon="29.0667534"/>
+  <node id="2371737099" lat="40.9666033" lon="29.0649587"/>
+  <node id="2371737100" lat="40.9672297" lon="29.0656306"/>
+  <node id="2371737101" lat="40.9675721" lon="29.0649780"/>
+  <node id="2371737102" lat="40.9679547" lon="29.0663837"/>
+  <node id="2371737103" lat="40.9683094" lon="29.0657467"/>
+  <node id="2372197137" lat="40.9686704" lon="29.0699705"/>
+  <node id="2434635687" lat="40.9624820" lon="29.0696229"/>
+  <node id="2434635688" lat="40.9624075" lon="29.0715918"/>
+  <node id="2434635694" lat="40.9627078" lon="29.0701808"/>
+  <node id="2434635706" lat="40.9630684" lon="29.0705655"/>
+  <node id="2434635715" lat="40.9644748" lon="29.0700057"/>
+  <node id="2434635741" lat="40.9670292" lon="29.0680746">
+    <tag k="highway" v="traffic_signals"/>
+    <tag k="traffic_signals" v="traffic_lights"/>
+  </node>
+  <node id="2440840720" lat="40.9636652" lon="29.0661290"/>
+  <node id="2441758720" lat="40.9638351" lon="29.0713777"/>
+  <node id="3516941937" lat="40.9649141" lon="29.0661272"/>
+  <node id="3516941938" lat="40.9650896" lon="29.0657544"/>
+  <node id="3516941939" lat="40.9651261" lon="29.0657303"/>
+  <node id="3516941940" lat="40.9652922" lon="29.0654003"/>
+  <node id="5312273798" lat="40.9711476" lon="29.0712717"/>
+  <node id="6013991032" lat="40.9657316" lon="29.0654453"/>
+  <node id="6023345577" lat="40.9693148" lon="29.0659031"/>
+  <node id="6696497464" lat="40.9686090" lon="29.0673324"/>
+  <node id="6700747286" lat="40.9657406" lon="29.0685983"/>
+  <node id="6928189232" lat="40.9674777" lon="29.0760348"/>
+  <node id="6928189233" lat="40.9660968" lon="29.0751161"/>
+  <node id="6979819184" lat="40.9678529" lon="29.0665705"/>
+  <node id="7572360904" lat="40.9634946" lon="29.0697590"/>
+  <node id="7572360905" lat="40.9632074" lon="29.0695065"/>
+  <node id="8590413909" lat="40.9686382" lon="29.0652900">
+    <tag k="crossing" v="traffic_signals"/>
+    <tag k="crossing:island" v="no"/>
+    <tag k="highway" v="crossing"/>
+    <tag k="traffic_signals:sound" v="no"/>
+  </node>
+  <node id="8590413911" lat="40.9672290" lon="29.0679150">
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="9190052844" lat="40.9655954" lon="29.0711544">
+    <tag k="crossing" v="unmarked"/>
+    <tag k="crossing:island" v="no"/>
+    <tag k="crossing:markings" v="no"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="10725940080" lat="40.9676730" lon="29.0742730"/>
+  <node id="11053363517" lat="40.9682848" lon="29.0707989"/>
+  <node id="11270465784" lat="40.9678657" lon="29.0662908"/>
+  <node id="11270465785" lat="40.9674906" lon="29.0670253"/>
+  <node id="11270465786" lat="40.9669348" lon="29.0679919"/>
+  <node id="11270465791" lat="40.9657191" lon="29.0668318"/>
+  <node id="11270465794" lat="40.9649447" lon="29.0660702"/>
+  <node id="11270465801" lat="40.9639780" lon="29.0652422">
+    <tag k="button_operated" v="yes"/>
+    <tag k="crossing" v="traffic_signals"/>
+    <tag k="highway" v="crossing"/>
+    <tag k="traffic_signals:sound" v="yes"/>
+  </node>
+  <node id="11270465804" lat="40.9636086" lon="29.0660404"/>
+  <node id="11677815457" lat="40.9669899" lon="29.0681485">
+    <tag k="crossing" v="zebra"/>
+    <tag k="crossing:island" v="no"/>
+    <tag k="crossing:markings" v="zebra"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="11677815459" lat="40.9665681" lon="29.0690008"/>
+  <node id="13058045847" lat="40.9652942" lon="29.0713405">
+    <tag k="crossing" v="uncontrolled"/>
+    <tag k="crossing:island" v="no"/>
+    <tag k="crossing:markings" v="zebra"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="13058045850" lat="40.9657580" lon="29.0729849"/>
+  <node id="13058087533" lat="40.9625170" lon="29.0699802"/>
+  <node id="13058087534" lat="40.9624763" lon="29.0698917"/>
+  <node id="13058087535" lat="40.9648758" lon="29.0723774"/>
+  <node id="13058114255" lat="40.9654972" lon="29.0738297"/>
+  <node id="13059609253" lat="40.9659249" lon="29.0730943"/>
+  <node id="13059609255" lat="40.9659826" lon="29.0731316"/>
+  <node id="13059609260" lat="40.9656631" lon="29.0734748"/>
+  <node id="13059609261" lat="40.9654571" lon="29.0739154"/>
+  <node id="13059609265" lat="40.9659229" lon="29.0730930"/>
+  <node id="13059628601" lat="40.9651123" lon="29.0746531">
+    <tag k="crossing" v="uncontrolled"/>
+    <tag k="crossing:island" v="no"/>
+    <tag k="crossing:markings" v="zebra"/>
+    <tag k="highway" v="crossing"/>
+    <tag k="tactile_paving" v="no"/>
+  </node>
+  <node id="13060871050" lat="40.9665708" lon="29.0735304"/>
+  <node id="13060871052" lat="40.9665497" lon="29.0735161"/>
+  <node id="13060871054" lat="40.9664145" lon="29.0734227"/>
+  <node id="13060871058" lat="40.9662154" lon="29.0732885"/>
+  <node id="13060871060" lat="40.9660852" lon="29.0732007"/>
+  <node id="13060871072" lat="40.9663686" lon="29.0733918"/>
+  <node id="13060871075" lat="40.9656836" lon="29.0734308"/>
+  <node id="13060871077" lat="40.9664381" lon="29.0734390"/>
+  <node id="13062055725" lat="40.9660479" lon="29.0752200">
+    <tag k="crossing" v="uncontrolled"/>
+    <tag k="crossing:island" v="no"/>
+    <tag k="crossing:markings" v="zebra"/>
+    <tag k="highway" v="crossing"/>
+    <tag k="tactile_paving" v="no"/>
+  </node>
+  <node id="13062055728" lat="40.9653680" lon="29.0713797"/>
+  <node id="13063618585" lat="40.9664211" lon="29.0744785"/>
+  <node id="13100623102" lat="40.9652112" lon="29.0716975"/>
+  <node id="13105574333" lat="40.9661532" lon="29.0715161"/>
+  <node id="13105574335" lat="40.9657342" lon="29.0706500"/>
+  <node id="13128296512" lat="40.9655294" lon="29.0728275"/>
+  <node id="13132387953" lat="40.9689617" lon="29.0733286">
+    <tag k="crossing" v="uncontrolled"/>
+    <tag k="crossing:island" v="no"/>
+    <tag k="crossing:markings" v="zebra"/>
+    <tag k="highway" v="crossing"/>
+    <tag k="tactile_paving" v="yes"/>
+  </node>
+  <node id="13138305567" lat="40.9624769" lon="29.0698352"/>
+  <node id="13161608826" lat="40.9648153" lon="29.0724976">
+    <tag k="button_operated" v="no"/>
+    <tag k="crossing" v="traffic_signals"/>
+    <tag k="crossing:island" v="no"/>
+    <tag k="crossing:markings" v="zebra"/>
+    <tag k="highway" v="crossing"/>
+    <tag k="tactile_paving" v="no"/>
+    <tag k="traffic_signals:sound" v="no"/>
+    <tag k="traffic_signals:vibration" v="no"/>
+  </node>
+  <node id="13161608827" lat="40.9647827" lon="29.0723727">
+    <tag k="button_operated" v="no"/>
+    <tag k="crossing" v="traffic_signals"/>
+    <tag k="crossing:island" v="no"/>
+    <tag k="crossing:markings" v="dashes"/>
+    <tag k="highway" v="crossing"/>
+    <tag k="tactile_paving" v="no"/>
+    <tag k="traffic_signals:sound" v="no"/>
+    <tag k="traffic_signals:vibration" v="no"/>
+  </node>
+  <node id="13183662285" lat="40.9616484" lon="29.0709204"/>
+  <node id="13247747857" lat="40.9671978" lon="29.0766099"/>
+  <node id="13254915833" lat="40.9643826" lon="29.0731762"/>
+  <node id="13258099131" lat="40.9660226" lon="29.0698899">
+    <tag k="crossing" v="traffic_signals"/>
+    <tag k="crossing:island" v="no"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="13258099138" lat="40.9661703" lon="29.0699887">
+    <tag k="crossing" v="traffic_signals"/>
+    <tag k="crossing:island" v="no"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="13258099139" lat="40.9649629" lon="29.0724374">
+    <tag k="button_operated" v="no"/>
+    <tag k="crossing" v="traffic_signals"/>
+    <tag k="crossing:island" v="no"/>
+    <tag k="crossing:markings" v="no"/>
+    <tag k="highway" v="crossing"/>
+    <tag k="traffic_signals:sound" v="no"/>
+    <tag k="traffic_signals:vibration" v="no"/>
+  </node>
+  <node id="13260227051" lat="40.9660891" lon="29.0732033"/>
+  <node id="13260227055" lat="40.9662731" lon="29.0733274"/>
+  <node id="13260227056" lat="40.9664862" lon="29.0734722"/>
+  <node id="13328742283" lat="40.9645405" lon="29.0721376"/>
+  <node id="13328768660" lat="40.9638500" lon="29.0713543"/>
+  <node id="13333529535" lat="40.9641028" lon="29.0739801"/>
+  <node id="13351648289" lat="40.9679241" lon="29.0744495"/>
+  <node id="13351756796" lat="40.9638794" lon="29.0684632"/>
+  <node id="13369351279" lat="40.9660540" lon="29.0700224">
+    <tag k="crossing" v="traffic_signals"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="13439511507" lat="40.9658875" lon="29.0683125"/>
+  <node id="13451256831" lat="40.9657944" lon="29.0757520"/>
+  <node id="13479184053" lat="40.9647500" lon="29.0723422"/>
+  <node id="13479184054" lat="40.9641366" lon="29.0717186"/>
+  <node id="13479184055" lat="40.9638845" lon="29.0714407"/>
+  <node id="13747678147" lat="40.9664547" lon="29.0783550"/>
+  <node id="13747678148" lat="40.9664089" lon="29.0784350"/>
+  <node id="13747678149" lat="40.9664736" lon="29.0783179"/>
+  <node id="13747678150" lat="40.9664892" lon="29.0782844"/>
+  <node id="13747678151" lat="40.9665004" lon="29.0782571"/>
+  <node id="13747678152" lat="40.9663950" lon="29.0784566"/>
+  <node id="13747678153" lat="40.9663813" lon="29.0784776"/>
+  <node id="13754260822" lat="40.9645293" lon="29.0698752"/>
+  <node id="13754260823" lat="40.9645445" lon="29.0697773"/>
+  <node id="13754260824" lat="40.9645515" lon="29.0697035"/>
+  <node id="13754260825" lat="40.9645515" lon="29.0694286"/>
+  <node id="13754267298" lat="40.9692620" lon="29.0726245"/>
+  <node id="13754268627" lat="40.9670617" lon="29.0732241"/>
+  <node id="13754282660" lat="40.9650630" lon="29.0677322"/>
+  <node id="13995594763" lat="40.9626260" lon="29.0700948">
+    <tag k="traffic_calming" v="bump"/>
+  </node>
+  <node id="14018033285" lat="40.9674440" lon="29.0741205">
+    <tag k="surface" v="asphalt"/>
+    <tag k="traffic_calming" v="hump"/>
+  </node>
+  <node id="14022889789" lat="40.9674045" lon="29.0761837">
+    <tag k="surface" v="asphalt"/>
+    <tag k="traffic_calming" v="hump"/>
+  </node>
+  <node id="14023715200" lat="40.9640800" lon="29.0739591">
+    <tag k="direction" v="forward"/>
+    <tag k="highway" v="stop"/>
+    <tag k="stop" v="minor"/>
+  </node>
+  <node id="14052265104" lat="40.9672886" lon="29.0727919"/>
+  <node id="14087798098" lat="40.9637191" lon="29.0744525"/>
+  <node id="14087798099" lat="40.9668273" lon="29.0684755"/>
+  <node id="14087798100" lat="40.9667218" lon="29.0686894"/>
+  <node id="14128018068" lat="40.9690348" lon="29.0733749">
+    <tag k="traffic_calming" v="hump"/>
+  </node>
+  <node id="14135592451" lat="40.9642937" lon="29.0687334">
+    <tag k="surface" v="paving_stones"/>
+    <tag k="traffic_calming" v="hump"/>
+  </node>
+  <node id="14141792857" lat="40.9681523" lon="29.0746099"/>
+  <node id="14142994418" lat="40.9644034" lon="29.0705716">
+    <tag k="direction" v="forward"/>
+    <tag k="highway" v="stop"/>
+  </node>
+  <node id="14155771067" lat="40.9674983" lon="29.0672198">
+    <tag k="surface" v="asphalt"/>
+    <tag k="traffic_calming" v="hump"/>
+  </node>
+  <node id="14185751907" lat="40.9654746" lon="29.0695142">
+    <tag k="traffic_calming" v="bump"/>
+  </node>
+  <node id="14192063410" lat="40.9655695" lon="29.0711353">
+    <tag k="highway" v="stop"/>
+  </node>
+  <node id="14209030558" lat="40.9654213" lon="29.0739920"/>
+  <node id="14302334868" lat="40.9681182" lon="29.0711427">
+    <tag k="direction" v="forward"/>
+    <tag k="highway" v="stop"/>
+  </node>
+  <node id="14409159970" lat="40.9701202" lon="29.0666276">
+    <tag k="crossing" v="uncontrolled"/>
+    <tag k="crossing:markings" v="yes"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="14411490830" lat="40.9675251" lon="29.0723177">
+    <tag k="direction" v="forward"/>
+    <tag k="highway" v="stop"/>
+  </node>
+  <node id="14491994928" lat="40.9637848" lon="29.0714488">
+    <tag k="direction" v="both"/>
+    <tag k="traffic_calming" v="bump"/>
+  </node>
+  <way id="38132451">
+    <nd ref="2244437518"/>
+    <nd ref="13747678153"/>
+    <nd ref="13747678152"/>
+    <nd ref="13747678148"/>
+    <nd ref="448779469"/>
+    <nd ref="13747678147"/>
+    <nd ref="13747678149"/>
+    <nd ref="13747678150"/>
+    <nd ref="13747678151"/>
+    <nd ref="448779470"/>
+    <nd ref="13247747857"/>
+    <nd ref="455860627"/>
+    <nd ref="14022889789"/>
+    <nd ref="6928189232"/>
+    <nd ref="455860620"/>
+    <nd ref="448779472"/>
+    <nd ref="13754267298"/>
+    <nd ref="455860506"/>
+    <tag k="highway" v="tertiary"/>
+    <tag k="name" v="Kaşaneler Sokağı"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="sidewalk" v="both"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="38132547">
+    <nd ref="13058087535"/>
+    <nd ref="13258099139"/>
+    <nd ref="13128296512"/>
+    <nd ref="13058045850"/>
+    <nd ref="455860615"/>
+    <nd ref="13059609265"/>
+    <nd ref="13059609253"/>
+    <nd ref="13059609255"/>
+    <nd ref="13060871060"/>
+    <nd ref="13260227051"/>
+    <nd ref="13060871058"/>
+    <nd ref="13260227055"/>
+    <nd ref="13060871072"/>
+    <nd ref="13060871054"/>
+    <nd ref="13060871077"/>
+    <nd ref="13260227056"/>
+    <nd ref="13060871052"/>
+    <nd ref="13060871050"/>
+    <nd ref="455860619"/>
+    <tag k="highway" v="residential"/>
+    <tag k="lane_markings" v="no"/>
+    <tag k="name" v="Kantarcı Rıza Sokağı"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="parking:left" v="no"/>
+    <tag k="parking:right" v="lane"/>
+    <tag k="parking:right:orientation" v="parallel"/>
+    <tag k="sidewalk" v="both"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="38520968">
+    <nd ref="455855503"/>
+    <nd ref="11270465801"/>
+    <nd ref="3516941937"/>
+    <nd ref="2371737095"/>
+    <nd ref="455860721"/>
+    <nd ref="2244437529"/>
+    <nd ref="11270465786"/>
+    <nd ref="2434635741"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Caddebostan İskele Sokağı"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="38521095">
+    <nd ref="455860510"/>
+    <nd ref="8590413911"/>
+    <nd ref="455860533"/>
+    <nd ref="564181348"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Çam Fıstığı Sokağı"/>
+    <tag k="oneway" v="yes"/>
+  </way>
+  <way id="38521119">
+    <nd ref="13059628601"/>
+    <nd ref="14209030558"/>
+    <nd ref="13059609261"/>
+    <nd ref="13058114255"/>
+    <nd ref="13059609260"/>
+    <nd ref="13060871075"/>
+    <nd ref="455860615"/>
+    <tag k="highway" v="residential"/>
+    <tag k="lane_markings" v="no"/>
+    <tag k="name" v="Bilim Sokağı"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="parking:left" v="no"/>
+    <tag k="parking:right" v="lane"/>
+    <tag k="parking:right:orientation" v="parallel"/>
+    <tag k="sidewalk" v="both"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="38521122">
+    <nd ref="455860628"/>
+    <nd ref="14128018068"/>
+    <nd ref="13132387953"/>
+    <nd ref="448779472"/>
+    <nd ref="455860629"/>
+    <nd ref="13105574333"/>
+    <nd ref="9190052844"/>
+    <nd ref="14192063410"/>
+    <nd ref="455860630"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Şerafettin Sokağı"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="38521142">
+    <nd ref="1571171525"/>
+    <nd ref="13058045847"/>
+    <nd ref="14142994418"/>
+    <nd ref="455860695"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Zincirli Köşk Sokağı"/>
+    <tag k="oneway" v="yes"/>
+  </way>
+  <way id="38521143">
+    <nd ref="254013157"/>
+    <nd ref="13183662285"/>
+    <nd ref="2434635688"/>
+    <nd ref="2244437459"/>
+    <nd ref="455860698"/>
+    <nd ref="2244437492"/>
+    <nd ref="13254915833"/>
+    <nd ref="455860697"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Nihat Kızıltan Sokağı"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="38521150">
+    <nd ref="455860482"/>
+    <nd ref="2371737101"/>
+    <nd ref="2371737100"/>
+    <nd ref="455860718"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Haldun Taner Sokağı"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="38521151">
+    <nd ref="455860718"/>
+    <nd ref="11270465785"/>
+    <nd ref="455860719"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Ogün Sokağı"/>
+    <tag k="oneway" v="yes"/>
+  </way>
+  <way id="146262490">
+    <nd ref="455860527"/>
+    <nd ref="14411490830"/>
+    <nd ref="455860629"/>
+    <nd ref="14052265104"/>
+    <nd ref="13754268627"/>
+    <nd ref="455860619"/>
+    <nd ref="13063618585"/>
+    <nd ref="6928189233"/>
+    <nd ref="13062055725"/>
+    <nd ref="13451256831"/>
+    <nd ref="455860674"/>
+    <nd ref="455860614"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Nurettin Ali Berkol Sokağı"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="sidewalk" v="both"/>
+  </way>
+  <way id="164108937">
+    <nd ref="1757661855"/>
+    <nd ref="11270465804"/>
+    <nd ref="2440840720"/>
+    <nd ref="1757661831"/>
+    <nd ref="1757661849"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Funda Çıkmazı"/>
+  </way>
+  <way id="172701951">
+    <nd ref="455860508"/>
+    <nd ref="13258099131"/>
+    <nd ref="14185751907"/>
+    <nd ref="2244437514"/>
+    <nd ref="14135592451"/>
+    <nd ref="13351756796"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Erenköy Camii Sokağı"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="parking:both" v="lane"/>
+    <tag k="parking:both:orientation" v="parallel"/>
+    <tag k="smoothness" v="intermediate"/>
+    <tag k="surface" v="paving_stones"/>
+  </way>
+  <way id="172701955">
+    <nd ref="455860718"/>
+    <nd ref="455860720"/>
+    <nd ref="11270465791"/>
+    <nd ref="455860721"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Ogün Sokağı"/>
+    <tag k="oneway" v="yes"/>
+  </way>
+  <way id="215019561">
+    <nd ref="2244437529"/>
+    <nd ref="13439511507"/>
+    <nd ref="6700747286"/>
+    <nd ref="2244437514"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Selin Sokağı"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="215019569">
+    <nd ref="2244437511"/>
+    <nd ref="13333529535"/>
+    <nd ref="14023715200"/>
+    <nd ref="2244437500"/>
+    <tag k="highway" v="residential"/>
+    <tag k="lane_markings" v="no"/>
+    <tag k="name" v="Köşk Sokağı"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="228500129">
+    <nd ref="2371737095"/>
+    <nd ref="13754282660"/>
+    <nd ref="2371737094"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Demirağa Çıkmazı Sokağı"/>
+  </way>
+  <way id="228500138">
+    <nd ref="2371737102"/>
+    <nd ref="11270465784"/>
+    <nd ref="2371737100"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Beyaz Akasya Sokağı"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="235398422">
+    <nd ref="2434635687"/>
+    <nd ref="13138305567"/>
+    <nd ref="13058087534"/>
+    <nd ref="13058087533"/>
+    <nd ref="13995594763"/>
+    <nd ref="2434635694"/>
+    <nd ref="2434635706"/>
+    <nd ref="2441758720"/>
+    <nd ref="13479184055"/>
+    <nd ref="13479184054"/>
+    <nd ref="13328742283"/>
+    <tag k="highway" v="residential"/>
+    <tag k="lanes" v="1"/>
+    <tag k="name" v="Abdül Kadir Noyan Sokağı"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="235398425">
+    <nd ref="2441758720"/>
+    <nd ref="14491994928"/>
+    <nd ref="455860698"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Yener Sokağı"/>
+    <tag k="oneway" v="no"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="236822607">
+    <nd ref="2244437476"/>
+    <nd ref="7572360905"/>
+    <nd ref="7572360904"/>
+    <nd ref="455860695"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Zincirli Köşk Sokağı"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="237176280">
+    <nd ref="455860526"/>
+    <nd ref="455860522"/>
+    <nd ref="455860529"/>
+    <nd ref="564181348"/>
+    <nd ref="2372197137"/>
+    <nd ref="11053363517"/>
+    <nd ref="14302334868"/>
+    <nd ref="455860527"/>
+    <tag k="alt_name" v="Reşit Belgesay Sk"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Hamam Sokağı"/>
+    <tag k="oneway" v="yes"/>
+  </way>
+  <way id="638022727">
+    <nd ref="455860720"/>
+    <nd ref="6013991032"/>
+    <tag k="highway" v="unclassified"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="639187798">
+    <nd ref="455860533"/>
+    <nd ref="6696497464"/>
+    <nd ref="6023345577"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Gökçe Sokağı"/>
+    <tag k="oneway" v="yes"/>
+  </way>
+  <way id="712200603">
+    <nd ref="455860506"/>
+    <nd ref="455860527"/>
+    <nd ref="13258099138"/>
+    <nd ref="455860508"/>
+    <tag k="alt_name" v="Ethemefendi Caddesi"/>
+    <tag k="bicycle" v="dismount"/>
+    <tag k="cycleway" v="no"/>
+    <tag k="foot" v="designated"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="lanes" v="2"/>
+    <tag k="name" v="Ethem Efendi Caddesi"/>
+    <tag k="oneway" v="no"/>
+    <tag k="parking:both" v="no"/>
+    <tag k="sidewalk" v="both"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="712202041">
+    <nd ref="564181348"/>
+    <nd ref="448779473"/>
+    <nd ref="5312273798"/>
+    <nd ref="455860512"/>
+    <nd ref="455860514"/>
+    <nd ref="455860516"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="General Necmi Öktem Sokağı"/>
+    <tag k="oneway" v="yes"/>
+  </way>
+  <way id="712255014">
+    <nd ref="254013279"/>
+    <nd ref="13058087535"/>
+    <nd ref="13100623102"/>
+    <nd ref="1571171525"/>
+    <nd ref="13062055728"/>
+    <nd ref="455860630"/>
+    <tag k="highway" v="primary"/>
+    <tag k="lanes" v="3"/>
+    <tag k="maxspeed" v="50"/>
+    <tag k="name" v="Bağdat Caddesi"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="parking:both" v="no"/>
+    <tag k="surface" v="asphalt"/>
+    <tag k="wikidata" v="Q2873544"/>
+    <tag k="wikipedia" v="tr:Bağdat Caddesi"/>
+  </way>
+  <way id="712255015">
+    <nd ref="455860508"/>
+    <nd ref="11677815459"/>
+    <nd ref="14087798100"/>
+    <tag k="highway" v="primary"/>
+    <tag k="lanes" v="3"/>
+    <tag k="maxspeed" v="50"/>
+    <tag k="name" v="Bağdat Caddesi"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="parking:both" v="no"/>
+    <tag k="surface" v="asphalt"/>
+    <tag k="wikidata" v="Q2873544"/>
+    <tag k="wikipedia" v="tr:Bağdat Caddesi"/>
+  </way>
+  <way id="712255016">
+    <nd ref="2434635741"/>
+    <nd ref="455860510"/>
+    <nd ref="14155771067"/>
+    <nd ref="455860719"/>
+    <tag k="highway" v="primary"/>
+    <tag k="lanes" v="3"/>
+    <tag k="maxspeed" v="50"/>
+    <tag k="name" v="Bağdat Caddesi"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="surface" v="asphalt"/>
+    <tag k="wikidata" v="Q2873544"/>
+    <tag k="wikipedia" v="tr:Bağdat Caddesi"/>
+  </way>
+  <way id="712255017">
+    <nd ref="455860719"/>
+    <nd ref="6979819184"/>
+    <nd ref="2371737102"/>
+    <tag k="highway" v="primary"/>
+    <tag k="lanes" v="3"/>
+    <tag k="maxspeed" v="50"/>
+    <tag k="name" v="Bağdat Caddesi"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="surface" v="asphalt"/>
+    <tag k="wikidata" v="Q2873544"/>
+    <tag k="wikipedia" v="tr:Bağdat Caddesi"/>
+  </way>
+  <way id="712255019">
+    <nd ref="2371737102"/>
+    <nd ref="2371737103"/>
+    <nd ref="455860502"/>
+    <tag k="highway" v="primary"/>
+    <tag k="lanes" v="3"/>
+    <tag k="maxspeed" v="50"/>
+    <tag k="name" v="Bağdat Caddesi"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="surface" v="asphalt"/>
+    <tag k="wikidata" v="Q2873544"/>
+    <tag k="wikipedia" v="tr:Bağdat Caddesi"/>
+  </way>
+  <way id="719481705">
+    <nd ref="455860502"/>
+    <nd ref="8590413909"/>
+    <nd ref="6023345577"/>
+    <nd ref="14409159970"/>
+    <nd ref="455860526"/>
+    <tag k="alt_name" v="Ömer Paşa Sokağı"/>
+    <tag k="highway" v="tertiary"/>
+    <tag k="lanes" v="2"/>
+    <tag k="name" v="Ömerpaşa Sokağı"/>
+    <tag k="oneway" v="no"/>
+  </way>
+  <way id="1042460296">
+    <nd ref="3516941937"/>
+    <nd ref="11270465794"/>
+    <nd ref="3516941938"/>
+    <nd ref="3516941939"/>
+    <nd ref="3516941940"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Şehit Kadir Yıldırım Sokağı"/>
+    <tag k="oneway" v="yes"/>
+  </way>
+  <way id="1081579823">
+    <nd ref="455860630"/>
+    <nd ref="13105574335"/>
+    <nd ref="13369351279"/>
+    <nd ref="455860508"/>
+    <tag k="highway" v="primary"/>
+    <tag k="lanes" v="3"/>
+    <tag k="maxspeed" v="50"/>
+    <tag k="name" v="Bağdat Caddesi"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="parking:both" v="no"/>
+    <tag k="surface" v="asphalt"/>
+    <tag k="wikidata" v="Q2873544"/>
+    <tag k="wikipedia" v="tr:Bağdat Caddesi"/>
+  </way>
+  <way id="1081579824">
+    <nd ref="455860697"/>
+    <nd ref="13161608826"/>
+    <nd ref="254013279"/>
+    <tag k="highway" v="primary"/>
+    <tag k="lanes" v="3"/>
+    <tag k="maxspeed" v="50"/>
+    <tag k="name" v="Bağdat Caddesi"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="parking:both" v="no"/>
+    <tag k="surface" v="asphalt"/>
+    <tag k="wikidata" v="Q2873544"/>
+    <tag k="wikipedia" v="tr:Bağdat Caddesi"/>
+  </way>
+  <way id="1093427678">
+    <nd ref="2434635715"/>
+    <nd ref="455860695"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Yener Sokağı"/>
+  </way>
+  <way id="1093427679">
+    <nd ref="455860695"/>
+    <nd ref="13328768660"/>
+    <nd ref="2441758720"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Yener Sokağı"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="1195224283">
+    <nd ref="2371737099"/>
+    <nd ref="2371737100"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Beyaz Akasya Sokağı"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="1453393043">
+    <nd ref="13328742283"/>
+    <nd ref="13479184053"/>
+    <nd ref="13161608827"/>
+    <nd ref="254013279"/>
+    <tag k="highway" v="residential"/>
+    <tag k="lanes" v="2"/>
+    <tag k="name" v="Abdül Kadir Noyan Sokağı"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="1455826015">
+    <nd ref="13351756796"/>
+    <nd ref="455860699"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Erenköy Camii Sokağı"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="1457757998">
+    <nd ref="455860619"/>
+    <nd ref="14018033285"/>
+    <nd ref="10725940080"/>
+    <nd ref="13351648289"/>
+    <nd ref="14141792857"/>
+    <nd ref="455860620"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Kantarcı Rıza Sokağı"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="sidewalk" v="both"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="1502747037">
+    <nd ref="13754260825"/>
+    <nd ref="13754260824"/>
+    <nd ref="13754260823"/>
+    <nd ref="13754260822"/>
+    <nd ref="2434635715"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Yener Sokağı"/>
+  </way>
+  <way id="1548865815">
+    <nd ref="14087798098"/>
+    <nd ref="2244437500"/>
+    <nd ref="455860697"/>
+    <tag k="highway" v="primary"/>
+    <tag k="lanes" v="3"/>
+    <tag k="maxspeed" v="50"/>
+    <tag k="name" v="Bağdat Caddesi"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="parking:both" v="no"/>
+    <tag k="surface" v="asphalt"/>
+    <tag k="wikidata" v="Q2873544"/>
+    <tag k="wikipedia" v="tr:Bağdat Caddesi"/>
+  </way>
+  <way id="1548865817">
+    <nd ref="14087798099"/>
+    <nd ref="455855502"/>
+    <nd ref="11677815457"/>
+    <nd ref="2434635741"/>
+    <tag k="highway" v="primary"/>
+    <tag k="lanes" v="3"/>
+    <tag k="maxspeed" v="50"/>
+    <tag k="name" v="Bağdat Caddesi"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="parking:both" v="no"/>
+    <tag k="surface" v="asphalt"/>
+    <tag k="wikidata" v="Q2873544"/>
+    <tag k="wikipedia" v="tr:Bağdat Caddesi"/>
+  </way>
+  <way id="1548865818">
+    <nd ref="14087798100"/>
+    <nd ref="14087798099"/>
+    <tag k="highway" v="primary"/>
+    <tag k="lanes" v="3"/>
+    <tag k="maxspeed" v="50"/>
+    <tag k="name" v="Bağdat Caddesi"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="parking:left" v="no"/>
+    <tag k="parking:right" v="street_side"/>
+    <tag k="surface" v="asphalt"/>
+    <tag k="wikidata" v="Q2873544"/>
+    <tag k="wikipedia" v="tr:Bağdat Caddesi"/>
+  </way>
+
+</osm>

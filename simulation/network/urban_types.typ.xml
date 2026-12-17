@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Şehir içi yol türleri. SUMO'nun varsayılanı şehirler arası hızlardır (100 km/s gibi).
+     Haritada hız sınırı veya şerit sayısı yazıyorsa o kullanılır.
+     speed: m/s (13.89 = 50 km/s, 8.33 = 30 km/s) -->
+<types>
+    <type id="highway.primary"      numLanes="2" speed="13.89" priority="12" disallow="tram rail_urban rail rail_electric rail_fast ship"/>
+    <type id="highway.secondary"    numLanes="1" speed="13.89" priority="11" disallow="tram rail_urban rail rail_electric rail_fast ship"/>
+    <type id="highway.tertiary"     numLanes="1" speed="13.89" priority="10" disallow="tram rail_urban rail rail_electric rail_fast ship"/>
+    <type id="highway.unclassified" numLanes="1" speed="8.33"  priority="5"  disallow="tram rail_urban rail rail_electric rail_fast ship"/>
+    <type id="highway.residential"  numLanes="1" speed="8.33"  priority="3"  disallow="tram rail_urban rail rail_electric rail_fast ship"/>
+</types>
