@@ -3,3 +3,6 @@ simulation:
   step_length: 1.0   # bir simülasyon adımı kaç saniye
   duration: 900      # koşu süresi (saniye) = 15 dakika
   seed: 42           # rastgelelik tohumu: aynı seed aynı trafiği üretir
+
+measurement:
+  approach_distance: 150   # kavşağa giren yolda geriye doğru en az kaç metre ölçülsün

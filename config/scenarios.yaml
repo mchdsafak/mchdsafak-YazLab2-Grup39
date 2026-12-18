@@ -1,0 +1,27 @@
+# Trafik senaryoları. Her satır bir araç akışıdır: nereden, nereye, saatte kaç araç.
+# Yol kimlikleri bagdat.net.xml dosyasından gelir. Talep sentetiktir.
+edges:
+  bagdat_giris: "1548865815#0"
+  bagdat_cikis: "712255019"
+  noyan_giris: "235398422#0"
+  ethem_giris: "712200603#0"
+  ethem_cikis: "-712200603#0"
+  iskele_giris: "38520968#1"
+  camii_cikis: "172701951#2"
+  berkol_cikis: "146262490#2"
+  oktem_cikis: "712202041"
+
+scenarios:
+  normal:
+    description: Dengeli, olağan trafik
+    flows:
+      - {from: bagdat_giris, to: bagdat_cikis, per_hour: 900}
+      - {from: bagdat_giris, to: ethem_cikis, per_hour: 100}
+      - {from: bagdat_giris, to: camii_cikis, per_hour: 60}
+      - {from: bagdat_giris, to: oktem_cikis, per_hour: 40}
+      - {from: noyan_giris, to: bagdat_cikis, per_hour: 150}
+      - {from: noyan_giris, to: berkol_cikis, per_hour: 40}
+      - {from: ethem_giris, to: bagdat_cikis, per_hour: 250}
+      - {from: ethem_giris, to: camii_cikis, per_hour: 80}
+      - {from: iskele_giris, to: bagdat_cikis, per_hour: 150}
+      - {from: iskele_giris, to: oktem_cikis, per_hour: 30}
