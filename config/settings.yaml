@@ -3,6 +3,16 @@ simulation:
   step_length: 1.0   # bir simülasyon adımı kaç saniye
   duration: 900      # koşu süresi (saniye) = 15 dakika
   seed: 42           # rastgelelik tohumu: aynı seed aynı trafiği üretir
+  real_time_factor: 1.0   # 1 simülasyon saniyesi kaç gerçek saniyede geçsin (1.0 = gerçek zaman)
 
 measurement:
   approach_distance: 150   # kavşağa giren yolda geriye doğru en az kaç metre ölçülsün
+
+kafka:
+  # Bilgisayardan bağlanırken kullanılan adres.
+  # KAFKA_BOOTSTRAP_SERVERS ortam değişkeni verilirse o kullanılır.
+  bootstrap_servers: localhost:29092
+  topics:
+    raw: traffic.raw
+    metrics: traffic.metrics
+    decisions: traffic.decisions

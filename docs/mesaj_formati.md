@@ -11,7 +11,18 @@ değişecekse önce burada değiştirilir.
 | `traffic.metrics` | Spark | Karar servisi | `junction_id` |
 | `traffic.decisions` | Karar servisi | Simülasyon (TraCI) | `junction_id` |
 
-Değerler UTF-8 JSON'dur.
+Değerler UTF-8 JSON'dur. Topic adları `config/settings.yaml` içindedir.
+
+## Bağlantı
+
+Simülasyon Windows'ta, Docker'ın dışında çalışır. Bu yüzden Kafka'nın iki listener'ı olmalı:
+
+| Kim bağlanıyor | Adres |
+|---|---|
+| Docker içindeki servisler (Spark, karar servisi) | `traffic-kafka:9092` |
+| Bilgisayardaki simülasyon üreticisi | `localhost:29092` |
+
+Üreticinin adresi `KAFKA_BOOTSTRAP_SERVERS` ortam değişkeniyle değiştirilebilir.
 
 ## traffic.raw
 
@@ -49,7 +60,8 @@ Her simülasyon saniyesinde, kavşak ve kol başına bir mesaj: 3 kavşak x 2 ko
 | `mean_waiting_time` | double | Araçların o anki kesintisiz bekleme süresi ortalaması (s) |
 | `occupancy` | double | Doluluk, 0 ile 1 arası |
 
-`run_id` dışındaki alanları `simulation/traffic_reader.py` şu an üretiyor.
+Bu mesajları `simulation/producer.py` üretir. Örnek: `normal_fixed_42` = normal senaryo, sabit zamanlı kontrol, seed 42.
+Saniyede 6 mesaj gider; simülasyon gerçek zaman hızında çalışır.
 
 ## traffic.metrics (Kişi B ile kesinleşecek)
 
