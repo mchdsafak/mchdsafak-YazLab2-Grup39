@@ -12,3 +12,6 @@ output/
 # Editör
 .vscode/
 .idea/
+
+# Rota dosyaları generate_routes.py ile üretilir (aynı seed aynı dosyayı verir)
+simulation/routes/*.rou.xml

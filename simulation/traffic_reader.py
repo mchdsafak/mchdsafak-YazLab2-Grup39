@@ -12,6 +12,7 @@ import sumolib
 import traci
 
 from generate_routes import ROOT, load_yaml, route_path
+from signal_plans import PLANS_FILE
 
 
 def find_approaches(net, signal: str, main_road: str, min_distance: float) -> dict:
@@ -102,10 +103,14 @@ def start_sumo(network: dict, simulation: dict, scenario: str, seed: int,
         raise SystemExit(
             f"{routes.name} yok. Önce çalıştırın: python simulation/generate_routes.py "
             f"--scenario {scenario} --seed {seed}")
+    if not PLANS_FILE.exists():
+        raise SystemExit(f"{PLANS_FILE.name} yok. Önce çalıştırın: "
+                         f"python simulation/signal_plans.py")
     command = [
         sumolib.checkBinary("sumo-gui" if gui else "sumo"),
         "--net-file", str(ROOT / network["files"]["net"]),
         "--route-files", str(routes),
+        "--additional-files", str(PLANS_FILE),
         "--seed", str(seed),
         "--step-length", str(simulation["step_length"]),
         "--no-step-log", "true",
@@ -113,6 +118,11 @@ def start_sumo(network: dict, simulation: dict, scenario: str, seed: int,
     if gui:
         command += ["--start", "true", "--delay", "100"]
     traci.start(command)
+
+    # Koşu her zaman sabit planla başlar; adaptif kontrolde karar servisi değiştirir
+    plan = load_yaml("signal_plans.yaml")["default_plan"]
+    for junction in network["junctions"]:
+        traci.trafficlight.setProgram(junction["signal"], plan)
 
 
 def main() -> None:

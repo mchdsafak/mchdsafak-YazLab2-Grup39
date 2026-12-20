@@ -1,0 +1,34 @@
+# Sinyal planları. Her kavşakta iki yeşil faz var: ana yol (main) ve yan yol (side).
+# Değerler saniye cinsinden yeşil süreleridir; sarı süreleri ağdaki gibi 3 sn kalır.
+#
+# Bütün planlarda devre süresi aynıdır (yeşil toplamı 84 + 2 x 3 sn sarı = 90 sn).
+# Böylece plan değişince yalnızca yeşilin ana yol ile yan yol arasındaki payı değişir.
+# (iskele'de ağdan gelen 1 sn'lik tüm yönler kırmızı fazı korunur, devre 91 sn olur.)
+#
+# fixed: normal senaryodaki talebe göre ayarlanmış sabit plan (karşılaştırma için).
+#   Yeşil, iki yöndeki "şerit başına akış / doygun akış" oranına göre paylaştırıldı
+#   (doygun akış 1800 araç/saat/şerit kabul edildi), yan yola en az 20 sn verildi.
+#   noyan:        ana 367 araç/sa/şerit, yan  95 -> yan yol en az süreyle
+#   ethem_efendi: ana 367,               yan 330 -> en dengeli kavşak
+#   iskele:       ana 367,               yan 180
+# main_priority: ana yoldaki yoğunlukta karar servisinin seçeceği plan.
+# side_priority: yan yoldaki yoğunlukta karar servisinin seçeceği plan.
+# En kısa yeşil 12 sn: bundan kısası yayalar ve kalkış kaybı için gerçekçi değil.
+
+cycle_green: 84
+min_green: 12
+default_plan: fixed
+
+junctions:
+  noyan:
+    fixed:         {main: 62, side: 22}
+    main_priority: {main: 72, side: 12}
+    side_priority: {main: 48, side: 36}
+  ethem_efendi:
+    fixed:         {main: 46, side: 38}
+    main_priority: {main: 60, side: 24}
+    side_priority: {main: 32, side: 52}
+  iskele:
+    fixed:         {main: 56, side: 28}
+    main_priority: {main: 68, side: 16}
+    side_priority: {main: 42, side: 42}

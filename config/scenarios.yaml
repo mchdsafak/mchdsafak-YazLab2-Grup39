@@ -25,3 +25,19 @@ scenarios:
       - {from: ethem_giris, to: camii_cikis, per_hour: 80}
       - {from: iskele_giris, to: bagdat_cikis, per_hour: 150}
       - {from: iskele_giris, to: oktem_cikis, per_hour: 30}
+
+  # Yoğunluk senaryoları normal trafiğin üstüne ek akış koyar.
+  # Ek akış 300. ile 600. saniye arasındadır: önce sistem oturur, sonra yoğunluk
+  # başlar, sonunda biter. Böylece hem yoğunluğa tepki hem de toparlanma görülür.
+  main_surge:
+    description: "S2 - Ana yönde ani talep artışı (Bağdat Cd. girişi)"
+    base: normal
+    flows:
+      - {from: bagdat_giris, to: bagdat_cikis, per_hour: 1500, begin: 300, end: 600}
+
+  side_surge:
+    description: "S3 - Yan yoldan yüksek katılım (Ethem Efendi Cd. ve İskele Sk.)"
+    base: normal
+    flows:
+      - {from: ethem_giris, to: bagdat_cikis, per_hour: 600, begin: 300, end: 600}
+      - {from: iskele_giris, to: bagdat_cikis, per_hour: 300, begin: 300, end: 600}

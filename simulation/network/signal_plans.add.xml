@@ -1,0 +1,59 @@
+<additional>
+  <tlLogic id="cluster_13058087535_254013279" programID="fixed" offset="0" type="static">
+    <phase duration="62" state="GGGGrrr"/>
+    <phase duration="3" state="yyyyrrr"/>
+    <phase duration="22" state="rrrrGGG"/>
+    <phase duration="3" state="rrrryyy"/>
+  </tlLogic>
+  <tlLogic id="cluster_13058087535_254013279" programID="main_priority" offset="0" type="static">
+    <phase duration="72" state="GGGGrrr"/>
+    <phase duration="3" state="yyyyrrr"/>
+    <phase duration="12" state="rrrrGGG"/>
+    <phase duration="3" state="rrrryyy"/>
+  </tlLogic>
+  <tlLogic id="cluster_13058087535_254013279" programID="side_priority" offset="0" type="static">
+    <phase duration="48" state="GGGGrrr"/>
+    <phase duration="3" state="yyyyrrr"/>
+    <phase duration="36" state="rrrrGGG"/>
+    <phase duration="3" state="rrrryyy"/>
+  </tlLogic>
+  <tlLogic id="455860508" programID="fixed" offset="0" type="static">
+    <phase duration="38" state="GGGrrrr"/>
+    <phase duration="3" state="yyGrrrr"/>
+    <phase duration="46" state="rrGGGGG"/>
+    <phase duration="3" state="rrGyyyy"/>
+  </tlLogic>
+  <tlLogic id="455860508" programID="main_priority" offset="0" type="static">
+    <phase duration="24" state="GGGrrrr"/>
+    <phase duration="3" state="yyGrrrr"/>
+    <phase duration="60" state="rrGGGGG"/>
+    <phase duration="3" state="rrGyyyy"/>
+  </tlLogic>
+  <tlLogic id="455860508" programID="side_priority" offset="0" type="static">
+    <phase duration="52" state="GGGrrrr"/>
+    <phase duration="3" state="yyGrrrr"/>
+    <phase duration="32" state="rrGGGGG"/>
+    <phase duration="3" state="rrGyyyy"/>
+  </tlLogic>
+  <tlLogic id="cluster_2434635741_455860510" programID="fixed" offset="0" type="static">
+    <phase duration="56" state="GGGGrrr"/>
+    <phase duration="3" state="yyyyrrr"/>
+    <phase duration="28" state="rrrrGGG"/>
+    <phase duration="3" state="rrrryyy"/>
+    <phase duration="1" state="rrrrrrr"/>
+  </tlLogic>
+  <tlLogic id="cluster_2434635741_455860510" programID="main_priority" offset="0" type="static">
+    <phase duration="68" state="GGGGrrr"/>
+    <phase duration="3" state="yyyyrrr"/>
+    <phase duration="16" state="rrrrGGG"/>
+    <phase duration="3" state="rrrryyy"/>
+    <phase duration="1" state="rrrrrrr"/>
+  </tlLogic>
+  <tlLogic id="cluster_2434635741_455860510" programID="side_priority" offset="0" type="static">
+    <phase duration="42" state="GGGGrrr"/>
+    <phase duration="3" state="yyyyrrr"/>
+    <phase duration="42" state="rrrrGGG"/>
+    <phase duration="3" state="rrrryyy"/>
+    <phase duration="1" state="rrrrrrr"/>
+  </tlLogic>
+</additional>

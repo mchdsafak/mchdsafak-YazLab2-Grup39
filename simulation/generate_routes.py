@@ -28,14 +28,23 @@ def route_path(scenario: str, seed: int) -> Path:
     return ROOT / "simulation" / "routes" / f"{scenario}_seed{seed}.rou.xml"
 
 
+def scenario_flows(scenarios: dict, name: str) -> list[dict]:
+    """Senaryonun akışları; base verilmişse önce o senaryonun akışları eklenir."""
+    scenario = scenarios[name]
+    base = scenario_flows(scenarios, scenario["base"]) if "base" in scenario else []
+    return base + scenario["flows"]
+
+
 def create_trips(flows: list[dict], edges: dict, duration: int, seed: int) -> list[tuple]:
     """(kalkış zamanı, başlangıç, varış) listesi üretir, zamana göre sıralar."""
     rng = random.Random(seed)
     trips = []
     for flow in flows:
         rate = flow["per_hour"] / 3600  # saniyedeki ortalama araç sayısı
-        time = rng.expovariate(rate)
-        while time < duration:
+        # begin/end verilmişse akış yalnızca o zaman aralığında vardır
+        begin, end = flow.get("begin", 0), min(flow.get("end", duration), duration)
+        time = begin + rng.expovariate(rate)
+        while time < end:
             trips.append((time, edges[flow["from"]], edges[flow["to"]]))
             time += rng.expovariate(rate)
     return sorted(trips)
@@ -82,7 +91,7 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=settings["seed"])
     args = parser.parse_args()
 
-    flows = config["scenarios"][args.scenario]["flows"]
+    flows = scenario_flows(config["scenarios"], args.scenario)
     trips = create_trips(flows, config["edges"], settings["duration"], args.seed)
     target = route_path(args.scenario, args.seed)
     write_routes(trips, load_yaml("network.yaml")["files"]["net"], target)
