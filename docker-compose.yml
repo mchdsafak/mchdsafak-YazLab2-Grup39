@@ -1,58 +1,61 @@
-﻿services:
+services:
   kafka:
     image: apache/kafka:3.7.0
     container_name: traffic-kafka
     ports:
       - "9092:9092"
+      - "29092:29092"
     environment:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
-      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://traffic-kafka:9092
+      KAFKA_LISTENERS: PLAINTEXT://:9092,PLAINTEXT_HOST://:29092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://traffic-kafka:9092,PLAINTEXT_HOST://localhost:29092
       KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
       KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
     networks:
       - traffic-net
 
   clickhouse:
-    image: clickhouse/clickhouse-server:24.3
+    image: clickhouse/clickhouse-server:latest
     container_name: traffic-clickhouse
     ports:
       - "8123:8123"
       - "9000:9000"
     environment:
       CLICKHOUSE_DB: traffic_db
-      CLICKHOUSE_USER: admin
-      CLICKHOUSE_PASSWORD: admin123
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: "clickhouse123"
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
     volumes:
-      - clickhouse_data:/var/lib/clickhouse
+      - clickhouse-data:/var/lib/clickhouse
     networks:
       - traffic-net
 
   grafana:
-    image: grafana/grafana:11.0.0
+    image: grafana/grafana:latest
     container_name: traffic-grafana
     ports:
       - "3000:3000"
     environment:
       GF_SECURITY_ADMIN_USER: admin
-      GF_SECURITY_ADMIN_PASSWORD: admin123
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_INSTALL_PLUGINS: grafana-clickhouse-datasource
+    volumes:
+      - grafana-data:/var/lib/grafana
     depends_on:
       - clickhouse
-    volumes:
-      - grafana_data:/var/lib/grafana
     networks:
       - traffic-net
 
   spark:
     image: apache/spark:3.5.1
     container_name: traffic-spark
-    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master"]
     ports:
-      - "8080:8080"
       - "7077:7077"
+      - "8080:8080"
     volumes:
       - ./spark:/opt/spark-apps
     depends_on:
@@ -61,10 +64,10 @@
     networks:
       - traffic-net
 
-volumes:
-  clickhouse_data:
-  grafana_data:
-
 networks:
   traffic-net:
     driver: bridge
+
+volumes:
+  clickhouse-data:
+  grafana-data:
