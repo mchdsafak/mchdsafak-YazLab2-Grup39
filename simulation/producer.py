@@ -5,17 +5,23 @@ Böylece Spark'taki zaman pencereleri ve gecikme ölçümü anlamlı olur.
 
 Örnekler:
   python simulation/producer.py --scenario normal --seed 42
+  python simulation/producer.py --scenario main_surge --control adaptive
   python simulation/producer.py --dry-run --duration 10     (Kafka'sız deneme)
+
+Adaptif koşuda control/decision_service.py de çalışıyor olmalı.
 """
 import argparse
 import json
 import os
 import time
+import uuid
+from datetime import datetime, timezone
 
 import traci
-from confluent_kafka import KafkaException, Producer
+from confluent_kafka import Consumer, KafkaException, Producer
 
 from generate_routes import load_yaml
+from signal_controller import SignalController
 from traffic_reader import TrafficReader, start_sumo
 
 
@@ -69,6 +75,39 @@ class PrintSender:
         pass
 
 
+class DecisionReceiver:
+    """Karar servisinin bu koşu için gönderdiği kararları okur."""
+
+    def __init__(self, bootstrap_servers: str, topic: str, run_id: str):
+        self.run_id = run_id
+        self.consumer = Consumer({
+            "bootstrap.servers": bootstrap_servers,
+            "group.id": f"simulation-{uuid.uuid4()}",  # eski koşuların konumundan devam etmesin
+            "auto.offset.reset": "latest",
+            "enable.auto.commit": False,
+            "allow.auto.create.topics": True,
+        })
+        self.consumer.subscribe([topic])
+        deadline = time.monotonic() + 30
+        while not self.consumer.assignment():  # bağlanmadan başlarsa ilk kararlar kaçar
+            self.consumer.poll(0.5)
+            if time.monotonic() > deadline:
+                raise SystemExit(f"{topic} topic'ine bağlanılamadı")
+
+    def receive(self) -> list[dict]:
+        """Bekleyen kararları simülasyonu durdurmadan alır."""
+        messages = [m for m in self.consumer.consume(50, timeout=0) if not m.error()]
+        decisions = [json.loads(m.value()) for m in messages]
+        return [d for d in decisions if d["run_id"] == self.run_id]
+
+    def close(self) -> None:
+        self.consumer.close()
+
+
+def seconds_since(iso_time: str) -> float:
+    return (datetime.now(timezone.utc) - datetime.fromisoformat(iso_time)).total_seconds()
+
+
 def main() -> None:
     settings = load_yaml("settings.yaml")
     simulation = settings["simulation"]
@@ -79,6 +118,8 @@ def main() -> None:
     parser.add_argument("--scenario", default="normal",
                         choices=load_yaml("scenarios.yaml")["scenarios"])
     parser.add_argument("--seed", type=int, default=simulation["seed"])
+    parser.add_argument("--control", default="fixed", choices=["fixed", "adaptive"],
+                        help="adaptive: karar servisinin planları uygulanır")
     parser.add_argument("--duration", type=int, default=simulation["duration"],
                         help="kaç simülasyon saniyesi çalışsın")
     parser.add_argument("--speed", type=float, default=simulation["real_time_factor"],
@@ -88,26 +129,44 @@ def main() -> None:
                         help="Kafka'ya göndermeden mesajları ekrana yaz")
     args = parser.parse_args()
 
-    # Şimdilik yalnızca sabit zamanlı kontrol var; adaptif kontrol karar servisiyle gelecek
-    run_id = f"{args.scenario}_fixed_{args.seed}"
+    adaptive = args.control == "adaptive"
+    if adaptive and args.dry_run:
+        parser.error("--control adaptive için Kafka gerekli, --dry-run ile kullanılamaz")
+
+    run_id = f"{args.scenario}_{args.control}_{args.seed}"
+    receiver = None
     if args.dry_run:
         sender = PrintSender()
     else:
         servers = os.environ.get("KAFKA_BOOTSTRAP_SERVERS", kafka["bootstrap_servers"])
         sender = KafkaSender(servers, kafka["topics"]["raw"])
+        if adaptive:
+            receiver = DecisionReceiver(servers, kafka["topics"]["decisions"], run_id)
 
     reader = TrafficReader(load_yaml("network.yaml"),
                            settings["measurement"]["approach_distance"])
     start_sumo(load_yaml("network.yaml"), simulation, args.scenario, args.seed, args.gui)
+    controller = SignalController(load_yaml("network.yaml"))
     print(f"Koşu başladı: {run_id}")
 
     started = time.monotonic()
+    latencies = []  # son ölçümün üretilmesinden kararın simülasyona ulaşmasına kadar (sn)
+    changes = 0
     max_lag = 0.0  # simülasyonun gerçek zamanın en çok ne kadar gerisinde kaldığı
     try:
         while traci.simulation.getTime() < args.duration:
             traci.simulationStep()
             for record in reader.read():
                 sender.send({"run_id": run_id, **record})
+
+            if receiver:
+                for decision in receiver.receive():
+                    latencies.append(seconds_since(decision["last_produced_at"]))
+                    controller.request(decision)
+                for decision in controller.step():
+                    changes += 1
+                    print(f"{traci.simulation.getTime():.0f}. sn {decision['junction_id']}: "
+                          f"{decision['previous_plan']} -> {decision['signal_plan']}")
 
             if args.speed > 0:
                 # Bu adımın bitmesi gereken gerçek zamana kadar bekle
@@ -123,11 +182,17 @@ def main() -> None:
         sim_seconds = traci.simulation.getTime()
         traci.close()
         sender.close()
+        if receiver:
+            receiver.close()
 
     elapsed = time.monotonic() - started
     print(f"Bitti: {sim_seconds:.0f} simülasyon saniyesi, {elapsed:.1f} gerçek saniye")
     print(f"Gönderilen: {sender.delivered} mesaj ({sender.delivered / elapsed:.1f} mesaj/sn), "
           f"hata: {sender.failed}, en büyük gecikme: {max_lag:.2f} sn")
+    if receiver:
+        average = sum(latencies) / len(latencies) if latencies else 0
+        print(f"Alınan karar: {len(latencies)}, uygulanan: {changes}, "
+              f"ortalama uçtan uca gecikme: {average:.2f} sn")
 
 
 if __name__ == "__main__":

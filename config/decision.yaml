@@ -1,0 +1,24 @@
+# Karar servisinin kuralları. Kararlar yalnızca eşiklere dayanır.
+#
+# Kuyruk, ışık yüzünden her devrede dolup boşalır. Bu yüzden tek pencereye değil,
+# son bir devrenin (9 pencere x 10 sn = 90 sn) ortalama kuyruğuna bakılır.
+smoothing_windows: 9
+consecutive_windows: 3     # yeni plan kaç pencere üst üste istenirse uygulansın
+min_control_interval: 120  # aynı kavşakta iki karar arası en az kaç saniye
+min_records: 8             # bundan az kayıtlı (yarım) pencere kullanılmaz; tam pencere 10 kayıt
+reset_gap: 60              # veri bu kadar saniye kesilirse kavşak baştan başlar
+
+# Devre ortalaması kuyruğun (araç) düzeyleri. medium altı "low" sayılır.
+# Eşikler 101-103 seed'li koşularda belirlendi; deneyler 42-44 ile yapılır.
+thresholds:
+  main: {medium: 6, high: 9}
+  side: {medium: 3, high: 4}
+
+# Histerezis: bir düzeyden inmek için eşiğin bu katının altına düşmek gerekir.
+# Örnek: ana yol 9'da "high" olur, ancak 9 x 0.6 = 5.4'ün altında "high"dan çıkar.
+exit_ratio: 0.6
+
+plans:
+  main: main_priority
+  side: side_priority
+  none: fixed

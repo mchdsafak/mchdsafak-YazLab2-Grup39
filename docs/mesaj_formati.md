@@ -91,12 +91,21 @@ gecikme = kararın uygulandığı an - `last_produced_at`.
   "run_id": "normal_adaptive_42",
   "junction_id": "ethem_efendi",
   "signal_plan": "main_priority",
-  "previous_plan": "balanced",
-  "reason": "main kolunda 3 pencere üst üste yüksek yoğunluk",
+  "previous_plan": "fixed",
+  "main_level": "high",
+  "side_level": "low",
+  "reason": "3 pencere üst üste: ana yol high (9.9 araç), yan yol low (1.3 araç)",
   "decided_at": "2026-12-17T20:15:41.300+00:00",
   "last_produced_at": "2026-12-17T20:15:39.980+00:00"
 }
 ```
+
+Planlar: `fixed`, `main_priority`, `side_priority` (`config/signal_plans.yaml`).
+Düzeyler: `low`, `medium`, `high` (`config/decision.yaml`).
+
+Karar servisi (`control/decision_service.py`) yalnızca `run_id` içinde `_adaptive_`
+geçen koşulara karar üretir. Mesaj yalnızca plan değişeceği zaman gönderilir.
+10 kaydın en az 8'ini içermeyen pencereleri ve tekrar gelen pencereleri atlar.
 
 ## Birlikte karar verilecekler
 
