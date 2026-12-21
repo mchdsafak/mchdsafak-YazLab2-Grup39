@@ -12,3 +12,5 @@ output/
 # Editör
 .vscode/
 .idea/
+
+spark/.checkpoints/
