@@ -8,6 +8,8 @@ simulation:
 measurement:
   approach_distance: 150   # kavşağa giren yolda geriye doğru en az kaç metre ölçülsün
 
+results_dir: output/results   # koşu ölçümleri buraya yazılır (git'e girmez)
+
 kafka:
   # Bilgisayardan bağlanırken kullanılan adres.
   # KAFKA_BOOTSTRAP_SERVERS ortam değişkeni verilirse o kullanılır.

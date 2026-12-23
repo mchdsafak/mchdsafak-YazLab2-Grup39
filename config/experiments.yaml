@@ -1,0 +1,11 @@
+# Deney planı: her senaryo x kontrol x seed bir koşudur (3 x 2 x 3 = 18 koşu).
+scenarios: [normal, main_surge, side_surge]
+controls: [fixed, adaptive]
+seeds: [42, 43, 44]     # eşikler 101-103 ile ayarlandı; deney seed'leri onlardan ayrı
+
+# Koşular gerçek zaman hızındadır (biri 15 dk). Aynı anda çalışan koşuların run_id'leri
+# farklı olduğu için birbirine karışmaz. 6 ile toplam süre yaklaşık 45 dakikadır.
+parallel_runs: 6
+
+# Simülasyon gerçek zamanın bundan fazla gerisinde kalırsa koşu uyarıyla işaretlenir
+max_lag_warning: 1.0

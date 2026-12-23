@@ -84,6 +84,10 @@ Saniyede 6 mesaj gider; simülasyon gerçek zaman hızında çalışır.
 `last_produced_at`, penceredeki en son verinin `produced_at` değeridir. Uçtan uca
 gecikme = kararın uygulandığı an - `last_produced_at`.
 
+Simülasyon her uygulanan karar için iki değeri `decisions.json` dosyasına yazar:
+`delivery_latency` (karar simülasyona ulaşana kadar) ve `end_to_end_latency` (ışık
+güvenle değişene kadar; yeni planın ışıklarının mevcutla aynı olması beklenir).
+
 ## traffic.decisions
 
 ```json

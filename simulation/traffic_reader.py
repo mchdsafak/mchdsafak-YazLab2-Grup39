@@ -96,7 +96,7 @@ class TrafficReader:
 
 
 def start_sumo(network: dict, simulation: dict, scenario: str, seed: int,
-               gui: bool = False) -> None:
+               gui: bool = False, options: list[str] = ()) -> None:
     """SUMO'yu senaryonun rota dosyasıyla başlatır ve TraCI ile bağlanır."""
     routes = route_path(scenario, seed)
     if not routes.exists():
@@ -114,6 +114,7 @@ def start_sumo(network: dict, simulation: dict, scenario: str, seed: int,
         "--seed", str(seed),
         "--step-length", str(simulation["step_length"]),
         "--no-step-log", "true",
+        *options,
     ]
     if gui:
         command += ["--start", "true", "--delay", "100"]

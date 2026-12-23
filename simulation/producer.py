@@ -20,7 +20,8 @@ from datetime import datetime, timezone
 import traci
 from confluent_kafka import Consumer, KafkaException, Producer
 
-from generate_routes import load_yaml
+from generate_routes import ROOT, load_yaml
+from run_recorder import RunRecorder
 from signal_controller import SignalController
 from traffic_reader import TrafficReader, start_sumo
 
@@ -104,8 +105,8 @@ class DecisionReceiver:
         self.consumer.close()
 
 
-def seconds_since(iso_time: str) -> float:
-    return (datetime.now(timezone.utc) - datetime.fromisoformat(iso_time)).total_seconds()
+def now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
 
 
 def main() -> None:
@@ -145,28 +146,35 @@ def main() -> None:
 
     reader = TrafficReader(load_yaml("network.yaml"),
                            settings["measurement"]["approach_distance"])
-    start_sumo(load_yaml("network.yaml"), simulation, args.scenario, args.seed, args.gui)
+    # Kafka'sız deneme, gerçek bir koşunun sonucunun üzerine yazmasın
+    recorder = None if args.dry_run else RunRecorder(ROOT / settings["results_dir"] / run_id, {
+        "run_id": run_id, "scenario": args.scenario, "control": args.control,
+        "seed": args.seed, "speed": args.speed})
+    start_sumo(load_yaml("network.yaml"), simulation, args.scenario, args.seed, args.gui,
+               recorder.sumo_options() if recorder else [])
     controller = SignalController(load_yaml("network.yaml"))
     print(f"Koşu başladı: {run_id}")
 
     started = time.monotonic()
-    latencies = []  # son ölçümün üretilmesinden kararın simülasyona ulaşmasına kadar (sn)
-    changes = 0
+    received = 0
     max_lag = 0.0  # simülasyonun gerçek zamanın en çok ne kadar gerisinde kaldığı
     try:
         while traci.simulation.getTime() < args.duration:
             traci.simulationStep()
-            for record in reader.read():
+            records = reader.read()
+            for record in records:
                 sender.send({"run_id": run_id, **record})
+            if recorder:
+                recorder.add_records(records)
 
             if receiver:
                 for decision in receiver.receive():
-                    latencies.append(seconds_since(decision["last_produced_at"]))
-                    controller.request(decision)
+                    received += 1
+                    controller.request({**decision, "received_at": now_iso()})
                 for decision in controller.step():
-                    changes += 1
+                    recorder.add_applied(decision, traci.simulation.getTime(), now_iso())
                     print(f"{traci.simulation.getTime():.0f}. sn {decision['junction_id']}: "
-                          f"{decision['previous_plan']} -> {decision['signal_plan']}")
+                          f"{decision['previous_plan']} -> {decision['signal_plan']}", flush=True)
 
             if args.speed > 0:
                 # Bu adımın bitmesi gereken gerçek zamana kadar bekle
@@ -189,10 +197,17 @@ def main() -> None:
     print(f"Bitti: {sim_seconds:.0f} simülasyon saniyesi, {elapsed:.1f} gerçek saniye")
     print(f"Gönderilen: {sender.delivered} mesaj ({sender.delivered / elapsed:.1f} mesaj/sn), "
           f"hata: {sender.failed}, en büyük gecikme: {max_lag:.2f} sn")
-    if receiver:
-        average = sum(latencies) / len(latencies) if latencies else 0
-        print(f"Alınan karar: {len(latencies)}, uygulanan: {changes}, "
-              f"ortalama uçtan uca gecikme: {average:.2f} sn")
+    if recorder and sim_seconds >= args.duration:  # yarıda kesilen koşu sonuç sayılmaz
+        summary = recorder.save(sim_seconds, {
+            "sent_messages": sender.delivered, "failed_messages": sender.failed,
+            "messages_per_second": sender.delivered / elapsed,
+            "max_lag": max_lag, "received_decisions": received})
+        system = summary["system"]
+        if system["applied_decisions"]:
+            print(f"Alınan karar: {received}, uygulanan: {system['applied_decisions']}, "
+                  f"uçtan uca gecikme: {system['mean_end_to_end_latency']:.2f} sn "
+                  f"(simülasyona ulaşana kadar {system['mean_delivery_latency']:.2f} sn)")
+        print(f"Sonuçlar: {recorder.folder.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
