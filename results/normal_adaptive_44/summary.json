@@ -1,0 +1,38 @@
+{
+  "run_id": "normal_adaptive_44",
+  "scenario": "normal",
+  "control": "adaptive",
+  "seed": 44,
+  "speed": 1.0,
+  "sim_seconds": 900.0,
+  "traffic": {
+    "vehicles": 486,
+    "finished": 431,
+    "unfinished": 55,
+    "not_departed": 0,
+    "throughput_per_hour": 1724.0,
+    "mean_waiting_time": 24.47977366255144,
+    "mean_travel_time": 108.86866255144032,
+    "mean_stops": 1.2654320987654322,
+    "mean_speed": 7.8720657499905045,
+    "mean_queue": 2.1551851851851853,
+    "mean_queue_by_approach": {
+      "noyan/main": 1.298888888888889,
+      "noyan/side": 0.6633333333333333,
+      "ethem_efendi/main": 2.9722222222222223,
+      "ethem_efendi/side": 1.5322222222222222,
+      "iskele/main": 5.293333333333333,
+      "iskele/side": 1.1711111111111112
+    }
+  },
+  "system": {
+    "sent_messages": 5400,
+    "failed_messages": 0,
+    "messages_per_second": 5.999480045062122,
+    "max_lag": 0.0,
+    "received_decisions": 0,
+    "applied_decisions": 0,
+    "mean_delivery_latency": null,
+    "mean_end_to_end_latency": null
+  }
+}

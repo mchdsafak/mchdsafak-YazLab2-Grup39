@@ -1,0 +1,38 @@
+{
+  "run_id": "main_surge_adaptive_42",
+  "scenario": "main_surge",
+  "control": "adaptive",
+  "seed": 42,
+  "speed": 1.0,
+  "sim_seconds": 900.0,
+  "traffic": {
+    "vehicles": 560,
+    "finished": 512,
+    "unfinished": 48,
+    "not_departed": 0,
+    "throughput_per_hour": 2048.0,
+    "mean_waiting_time": 27.035035714285716,
+    "mean_travel_time": 117.25646428571427,
+    "mean_stops": 1.525,
+    "mean_speed": 7.486638012787176,
+    "mean_queue": 2.7164814814814817,
+    "mean_queue_by_approach": {
+      "noyan/main": 2.2511111111111113,
+      "noyan/side": 1.4277777777777778,
+      "ethem_efendi/main": 4.067777777777778,
+      "ethem_efendi/side": 1.4033333333333333,
+      "iskele/main": 5.605555555555555,
+      "iskele/side": 1.5433333333333332
+    }
+  },
+  "system": {
+    "sent_messages": 5400,
+    "failed_messages": 0,
+    "messages_per_second": 5.999373398778853,
+    "max_lag": 0.0,
+    "received_decisions": 4,
+    "applied_decisions": 4,
+    "mean_delivery_latency": 2.019,
+    "mean_end_to_end_latency": 2.019
+  }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "run_id": "main_surge_adaptive_44",
+    "junction_id": "iskele",
+    "signal_plan": "main_priority",
+    "previous_plan": "fixed",
+    "main_level": "high",
+    "side_level": "low",
+    "reason": "3 pencere üst üste: ana yol high (9.6 araç), yan yol low (0.3 araç)",
+    "last_produced_at": "2026-12-24T09:48:07.899+00:00",
+    "decided_at": "2026-12-24T09:48:08.899+00:00",
+    "received_at": "2026-12-24T09:48:09.908+00:00",
+    "applied_sim_time": 399.0,
+    "applied_at": "2026-12-24T09:48:09.908+00:00",
+    "delivery_latency": 2.009,
+    "end_to_end_latency": 2.009
+  },
+  {
+    "run_id": "main_surge_adaptive_44",
+    "junction_id": "iskele",
+    "signal_plan": "fixed",
+    "previous_plan": "main_priority",
+    "main_level": "medium",
+    "side_level": "low",
+    "reason": "3 pencere üst üste: ana yol medium (5.6 araç), yan yol low (1.4 araç)",
+    "last_produced_at": "2026-12-24T09:52:27.887+00:00",
+    "decided_at": "2026-12-24T09:52:28.913+00:00",
+    "received_at": "2026-12-24T09:52:29.917+00:00",
+    "applied_sim_time": 659.0,
+    "applied_at": "2026-12-24T09:52:29.917+00:00",
+    "delivery_latency": 2.03,
+    "end_to_end_latency": 2.03
+  },
+  {
+    "run_id": "main_surge_adaptive_44",
+    "junction_id": "iskele",
+    "signal_plan": "side_priority",
+    "previous_plan": "fixed",
+    "main_level": "medium",
+    "side_level": "high",
+    "reason": "3 pencere üst üste: ana yol medium (5.3 araç), yan yol high (4.1 araç)",
+    "last_produced_at": "2026-12-24T09:55:07.897+00:00",
+    "decided_at": "2026-12-24T09:55:08.886+00:00",
+    "received_at": "2026-12-24T09:55:08.912+00:00",
+    "applied_sim_time": 820.0,
+    "applied_at": "2026-12-24T09:55:10.914+00:00",
+    "delivery_latency": 1.015,
+    "end_to_end_latency": 3.017
+  }
+]

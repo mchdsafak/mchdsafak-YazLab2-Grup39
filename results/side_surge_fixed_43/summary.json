@@ -1,0 +1,38 @@
+{
+  "run_id": "side_surge_fixed_43",
+  "scenario": "side_surge",
+  "control": "fixed",
+  "seed": 43,
+  "speed": 1.0,
+  "sim_seconds": 900.0,
+  "traffic": {
+    "vehicles": 550,
+    "finished": 474,
+    "unfinished": 76,
+    "not_departed": 0,
+    "throughput_per_hour": 1896.0,
+    "mean_waiting_time": 39.11003636363636,
+    "mean_travel_time": 128.0064,
+    "mean_stops": 1.5345454545454544,
+    "mean_speed": 6.517288154962573,
+    "mean_queue": 3.641666666666667,
+    "mean_queue_by_approach": {
+      "noyan/main": 1.1788888888888889,
+      "noyan/side": 1.9433333333333334,
+      "ethem_efendi/main": 3.818888888888889,
+      "ethem_efendi/side": 7.6322222222222225,
+      "iskele/main": 5.245555555555556,
+      "iskele/side": 2.031111111111111
+    }
+  },
+  "system": {
+    "sent_messages": 5400,
+    "failed_messages": 0,
+    "messages_per_second": 5.998853552432065,
+    "max_lag": 1.8439999999245629,
+    "received_decisions": 0,
+    "applied_decisions": 0,
+    "mean_delivery_latency": null,
+    "mean_end_to_end_latency": null
+  }
+}

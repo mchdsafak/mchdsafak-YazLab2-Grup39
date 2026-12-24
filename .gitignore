@@ -6,14 +6,17 @@ __pycache__/
 # Gizli / bilgisayara özel ayarlar
 .env
 
-# SUMO koşu çıktıları
+# Yerel koşular burada kalır. Doğrulanmış deneyler results/ altında saklanır.
 output/
 
 # Editör
 .vscode/
 .idea/
 
-# Rota dosyaları generate_routes.py ile üretilir (aynı seed aynı dosyayı verir)
+# Yalnızca config/experiments.yaml içindeki senaryo ve tohumları paylaş.
 simulation/routes/*.rou.xml
+!simulation/routes/normal_seed4[234].rou.xml
+!simulation/routes/main_surge_seed4[234].rou.xml
+!simulation/routes/side_surge_seed4[234].rou.xml
 
 spark/.checkpoints/
