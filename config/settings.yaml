@@ -18,3 +18,4 @@ kafka:
     raw: traffic.raw
     metrics: traffic.metrics
     decisions: traffic.decisions
+    applied: traffic.applied   # simülasyonda gerçekten uygulanan kararlar ve gecikmeleri

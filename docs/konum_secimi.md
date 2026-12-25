@@ -31,7 +31,9 @@ Mesafeler SUMO ağındaki yol uzunluklarıdır.
 
 ## Varsayımlar
 
-- Işık süreleri gerçek değildir, SUMO'nun ürettiği sürelerdir.
+- Işık süreleri sahadan ölçülmedi. Yeşil süreleri sentetik talebe göre hesaplandı
+  ve `config/signal_plans.yaml` dosyasında tanımlandı; sarı süreleri SUMO'nun
+  ürettiği gibi bırakıldı.
 - Trafik miktarı sentetiktir, sayım verisi kullanılmadı.
 - Haritada hız sınırı yazmayan yollarda ana yollar 50, sokaklar 30 km/s alındı.
 

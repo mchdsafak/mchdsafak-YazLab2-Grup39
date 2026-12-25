@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: YazLab2
+    type: file
+    options:
+      path: /etc/grafana/dashboards

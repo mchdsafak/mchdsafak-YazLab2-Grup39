@@ -1,9 +1,24 @@
+# Bütün sistem: docker compose up -d --build
+# Değiştirilebilir değerler .env.example dosyasındadır.
+name: yazlab2
+
+x-clickhouse-access: &clickhouse-access
+  CLICKHOUSE_URL: http://traffic-clickhouse:8123
+  CLICKHOUSE_DB: traffic_db
+  CLICKHOUSE_USER: default
+  CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-clickhouse123}
+
+x-app: &app
+  image: yazlab2-app
+  pull_policy: never  # imajı init servisi derler; üçü birden derlerse Docker çakışabiliyor
+  networks:
+    - traffic-net
+
 services:
   kafka:
     image: apache/kafka:3.7.0
     container_name: traffic-kafka
     ports:
-      - "9092:9092"
       - "29092:29092"
     environment:
       KAFKA_NODE_ID: 1
@@ -14,11 +29,16 @@ services:
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
       KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
     networks:
       - traffic-net
 
   clickhouse:
-    image: clickhouse/clickhouse-server:latest
+    image: clickhouse/clickhouse-server:26.12.4.14
     container_name: traffic-clickhouse
     ports:
       - "8123:8123"
@@ -26,41 +46,127 @@ services:
     environment:
       CLICKHOUSE_DB: traffic_db
       CLICKHOUSE_USER: default
-      CLICKHOUSE_PASSWORD: "clickhouse123"
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-clickhouse123}
       CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
     volumes:
       - clickhouse-data:/var/lib/clickhouse
+    healthcheck:
+      test: ["CMD", "clickhouse-client", "--password", "${CLICKHOUSE_PASSWORD:-clickhouse123}", "--query", "SELECT 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
     networks:
       - traffic-net
 
+  # Topic'leri ve tabloları oluşturup kapanır
+  init:
+    <<: *app
+    build:
+      context: .
+      dockerfile: docker/app.Dockerfile
+    pull_policy: build
+    container_name: traffic-init
+    command: ["python", "scripts/init_services.py"]
+    environment:
+      <<: *clickhouse-access
+      KAFKA_BOOTSTRAP_SERVERS: traffic-kafka:9092
+    depends_on:
+      kafka:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+
+  spark:
+    image: yazlab2-spark
+    build:
+      context: .
+      dockerfile: docker/spark.Dockerfile
+    container_name: traffic-spark
+    command: ["/opt/spark/bin/spark-submit", "--master", "local[*]", "/opt/spark-apps/stream_traffic.py"]
+    ports:
+      - "4040:4040"
+    environment:
+      <<: *clickhouse-access
+      KAFKA_BOOTSTRAP_SERVERS: traffic-kafka:9092
+      # Topic adları config/settings.yaml ile aynı olmalı
+      KAFKA_RAW_TOPIC: traffic.raw
+      KAFKA_METRICS_TOPIC: traffic.metrics
+      KAFKA_APPLIED_TOPIC: traffic.applied
+      WINDOW_DURATION: ${WINDOW_DURATION:-10 seconds}
+      WATERMARK_DELAY: ${WATERMARK_DELAY:-30 seconds}
+      SHUFFLE_PARTITIONS: 4
+      CHECKPOINT_DIR: /tmp/checkpoints
+    restart: on-failure
+    healthcheck:
+      # Kafka'daki başlangıç konumları kaydedildikten sonra gelen veri kaçmaz
+      test: ["CMD-SHELL", "test -e /tmp/checkpoints/metrics/sources/0/0 && test -e /tmp/checkpoints/applied/sources/0/0"]
+      interval: 5s
+      timeout: 5s
+      retries: 48
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    networks:
+      - traffic-net
+
+  decision-service:
+    <<: *app
+    container_name: traffic-decision
+    command: ["python", "control/decision_service.py"]
+    stop_signal: SIGINT
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: traffic-kafka:9092
+    restart: on-failure
+    depends_on:
+      init:
+        condition: service_completed_successfully
+
+  # Bir koşu yapıp kapanır. Yeni koşu: docker compose up simulation
+  simulation:
+    <<: *app
+    container_name: traffic-simulation
+    command:
+      - sh
+      - -c
+      - |
+        export RESULTS_DIR=output/dev/results
+        python simulation/generate_routes.py --scenario "$$SCENARIO" --seed "$$SEED" &&
+        exec python simulation/producer.py --scenario "$$SCENARIO" --control "$$CONTROL" --seed "$$SEED"
+    stop_signal: SIGINT
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: traffic-kafka:9092
+      SCENARIO: ${SCENARIO:-main_surge}
+      CONTROL: ${CONTROL:-adaptive}
+      SEED: ${SEED:-1}
+    volumes:
+      - ./output:/app/output
+    depends_on:
+      spark:
+        condition: service_healthy
+      decision-service:
+        condition: service_started
+
   grafana:
-    image: grafana/grafana:latest
+    image: grafana/grafana:13.4.1
     container_name: traffic-grafana
     ports:
       - "3000:3000"
     environment:
       GF_SECURITY_ADMIN_USER: admin
-      GF_SECURITY_ADMIN_PASSWORD: admin
-      GF_INSTALL_PLUGINS: grafana-clickhouse-datasource
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
+      GF_PLUGINS_PREINSTALL_SYNC: grafana-clickhouse-datasource@4.26.0
+      # Panel giriş yapmadan (salt okunur) açılır
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/dashboards/traffic.json
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-clickhouse123}
     volumes:
       - grafana-data:/var/lib/grafana
+      - ./spark/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./spark/grafana/dashboards:/etc/grafana/dashboards:ro
     depends_on:
-      - clickhouse
-    networks:
-      - traffic-net
-
-  spark:
-    image: apache/spark:3.5.1
-    container_name: traffic-spark
-    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master"]
-    ports:
-      - "7077:7077"
-      - "8080:8080"
-    volumes:
-      - ./spark:/opt/spark-apps
-    depends_on:
-      - kafka
-      - clickhouse
+      clickhouse:
+        condition: service_healthy
     networks:
       - traffic-net
 

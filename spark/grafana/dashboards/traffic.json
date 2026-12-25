@@ -1,0 +1,1391 @@
+{
+  "uid": "yazlab2-traffic",
+  "title": "Adaptif Trafik Sinyal Kontrolü",
+  "schemaVersion": 39,
+  "timezone": "browser",
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "editable": true,
+  "tags": [
+    "yazlab2"
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "run_id",
+        "label": "Koşu",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-clickhouse-datasource",
+          "uid": "traffic-clickhouse"
+        },
+        "query": "SELECT run_id FROM traffic_metrics GROUP BY run_id ORDER BY max(window_start) DESC",
+        "refresh": 2,
+        "sort": 0,
+        "includeAll": false,
+        "multi": false
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Kavşakların anlık durumu",
+      "type": "row",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 2,
+      "title": "Anlık durum (son tam pencere)",
+      "description": "Henüz dolmakta olan pencere gösterilmez.",
+      "type": "table",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 17,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT junction_id AS \"Kavşak\", if(approach = 'main', 'ana yol', 'yan yol') AS \"Kol\", signal_plan AS \"Sinyal planı\",\n  avg_queue_length AS \"Kuyruk\", avg_waiting_time AS \"Bekleme\", avg_speed AS \"Hız\",\n  avg_occupancy AS \"Doluluk\", avg_vehicle_count AS \"Araç\", window_end AS \"Pencere sonu\"\nFROM traffic_metrics FINAL\nWHERE run_id = '$run_id' AND window_end = (SELECT max(window_start) FROM traffic_metrics WHERE run_id = '$run_id')\nORDER BY junction_id, approach",
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sinyal planı"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "fixed": {
+                        "text": "Sabit plan",
+                        "color": "#8a8f98",
+                        "index": 0
+                      },
+                      "main_priority": {
+                        "text": "Ana yol öncelikli",
+                        "color": "#257de0",
+                        "index": 1
+                      },
+                      "side_priority": {
+                        "text": "Yan yol öncelikli",
+                        "color": "#f47230",
+                        "index": 2
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Kuyruk"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "suffix: araç"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Bekleme"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "suffix: sn"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Hız"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "velocityms"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Doluluk"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Araç"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.width",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Kol"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Kuyruk"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 95
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Bekleme"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 95
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Hız"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Doluluk"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 85
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Pencere sonu"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 165
+              },
+              {
+                "id": "unit",
+                "value": "dateTimeAsLocal"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "transformations": []
+    },
+    {
+      "id": 3,
+      "title": "Seçili plan",
+      "description": "",
+      "type": "stat",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "gridPos": {
+        "x": 17,
+        "y": 1,
+        "w": 7,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT junction_id, argMax(signal_plan, window_start) AS plan\nFROM traffic_metrics FINAL WHERE run_id = '$run_id' GROUP BY junction_id ORDER BY junction_id",
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "fixed": {
+                  "text": "Sabit plan",
+                  "color": "#8a8f98",
+                  "index": 0
+                },
+                "main_priority": {
+                  "text": "Ana yol öncelikli",
+                  "color": "#257de0",
+                  "index": 1
+                },
+                "side_priority": {
+                  "text": "Yan yol öncelikli",
+                  "color": "#f47230",
+                  "index": 2
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "fields": "/.*/",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "background",
+        "textMode": "value_and_name",
+        "orientation": "horizontal",
+        "graphMode": "none",
+        "text": {
+          "titleSize": 16,
+          "valueSize": 24
+        }
+      },
+      "transformations": [
+        {
+          "id": "rowsToFields",
+          "options": {
+            "mappings": [
+              {
+                "fieldName": "junction_id",
+                "handlerKey": "field.name"
+              },
+              {
+                "fieldName": "plan",
+                "handlerKey": "field.value"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Kontrol değişiklikleri",
+      "type": "row",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 5,
+      "title": "Sinyal planı zaman çizelgesi",
+      "description": "",
+      "type": "state-timeline",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 10,
+        "w": 24,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT window_start AS time, junction_id, any(signal_plan) AS plan\nFROM traffic_metrics FINAL WHERE run_id = '$run_id' AND $__timeFilter(window_start)\nGROUP BY time, junction_id ORDER BY time, junction_id",
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "displayName": "${__field.labels.junction_id}",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "fixed": {
+                  "text": "Sabit plan",
+                  "color": "#8a8f98",
+                  "index": 0
+                },
+                "main_priority": {
+                  "text": "Ana yol öncelikli",
+                  "color": "#257de0",
+                  "index": 1
+                },
+                "side_priority": {
+                  "text": "Yan yol öncelikli",
+                  "color": "#f47230",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "custom": {
+            "fillOpacity": 85,
+            "lineWidth": 0,
+            "insertNulls": 30000
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "mergeValues": true,
+        "showValue": "auto",
+        "rowHeight": 0.8,
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "transformations": [
+        {
+          "id": "partitionByValues",
+          "options": {
+            "fields": [
+              "junction_id"
+            ],
+            "keepFields": false,
+            "naming": {
+              "asLabels": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Uygulanan kararlar",
+      "description": "Uçtan uca gecikme: SUMO'daki son ölçümden planın ışıklara uygulanmasına kadar.",
+      "type": "table",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 17,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT applied_at AS \"Uygulandı\", junction_id AS \"Kavşak\", previous_plan AS \"Önceki plan\",\n  signal_plan AS \"Yeni plan\", main_level AS \"Ana yol\", side_level AS \"Yan yol\", reason AS \"Gerekçe\",\n  delivery_latency AS \"Karar gecikmesi\", end_to_end_latency AS \"Uçtan uca\"\nFROM signal_decisions FINAL WHERE run_id = '$run_id' ORDER BY applied_at DESC",
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Önceki plan"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "fixed": {
+                        "text": "Sabit plan",
+                        "color": "#8a8f98",
+                        "index": 0
+                      },
+                      "main_priority": {
+                        "text": "Ana yol öncelikli",
+                        "color": "#257de0",
+                        "index": 1
+                      },
+                      "side_priority": {
+                        "text": "Yan yol öncelikli",
+                        "color": "#f47230",
+                        "index": 2
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Yeni plan"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "fixed": {
+                        "text": "Sabit plan",
+                        "color": "#8a8f98",
+                        "index": 0
+                      },
+                      "main_priority": {
+                        "text": "Ana yol öncelikli",
+                        "color": "#257de0",
+                        "index": 1
+                      },
+                      "side_priority": {
+                        "text": "Yan yol öncelikli",
+                        "color": "#f47230",
+                        "index": 2
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Ana yol"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "low": {
+                        "text": "Düşük",
+                        "color": "green",
+                        "index": 0
+                      },
+                      "medium": {
+                        "text": "Orta",
+                        "color": "yellow",
+                        "index": 1
+                      },
+                      "high": {
+                        "text": "Yüksek",
+                        "color": "red",
+                        "index": 2
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Yan yol"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "low": {
+                        "text": "Düşük",
+                        "color": "green",
+                        "index": 0
+                      },
+                      "medium": {
+                        "text": "Orta",
+                        "color": "yellow",
+                        "index": 1
+                      },
+                      "high": {
+                        "text": "Yüksek",
+                        "color": "red",
+                        "index": 2
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Kavşak"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Önceki plan"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 140
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Yeni plan"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 140
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Uçtan uca"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Karar gecikmesi"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 130
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Gerekçe"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 520
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Karar gecikmesi"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Uçtan uca"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "transformations": []
+    },
+    {
+      "id": 7,
+      "title": "Trafik göstergeleri",
+      "type": "row",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 25,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 8,
+      "title": "Kuyruk uzunluğu",
+      "description": "Hızı 0,1 m/s altındaki araç sayısının pencere ortalaması",
+      "type": "timeseries",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 26,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "timeseries",
+          "format": 0,
+          "rawSql": "SELECT window_start AS time, concat(junction_id, ' - ', if(approach = 'main', 'ana yol', 'yan yol')) AS metric, avg(avg_queue_length) AS value\nFROM traffic_metrics FINAL WHERE run_id = '$run_id' AND $__timeFilter(window_start)\nGROUP BY time, metric ORDER BY time",
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "displayName": "${__field.labels.metric}",
+          "unit": "suffix: araç",
+          "decimals": 1,
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": 30000
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "transformations": []
+    },
+    {
+      "id": 9,
+      "title": "Bekleme süresi",
+      "description": "Araçların o anki kesintisiz bekleme süresinin pencere ortalaması",
+      "type": "timeseries",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 26,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "timeseries",
+          "format": 0,
+          "rawSql": "SELECT window_start AS time, concat(junction_id, ' - ', if(approach = 'main', 'ana yol', 'yan yol')) AS metric, avg(avg_waiting_time) AS value\nFROM traffic_metrics FINAL WHERE run_id = '$run_id' AND $__timeFilter(window_start)\nGROUP BY time, metric ORDER BY time",
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "displayName": "${__field.labels.metric}",
+          "unit": "s",
+          "decimals": 1,
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": 30000
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "transformations": []
+    },
+    {
+      "id": 10,
+      "title": "Ortalama hız",
+      "description": "Kolda araç yoksa boş kalır",
+      "type": "timeseries",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 34,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "timeseries",
+          "format": 0,
+          "rawSql": "SELECT window_start AS time, concat(junction_id, ' - ', if(approach = 'main', 'ana yol', 'yan yol')) AS metric, avg(avg_speed) AS value\nFROM traffic_metrics FINAL WHERE run_id = '$run_id' AND $__timeFilter(window_start)\nGROUP BY time, metric ORDER BY time",
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "displayName": "${__field.labels.metric}",
+          "unit": "velocityms",
+          "decimals": 1,
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": 30000
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "transformations": []
+    },
+    {
+      "id": 11,
+      "title": "Doluluk",
+      "description": "",
+      "type": "timeseries",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 34,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "timeseries",
+          "format": 0,
+          "rawSql": "SELECT window_start AS time, concat(junction_id, ' - ', if(approach = 'main', 'ana yol', 'yan yol')) AS metric, avg(avg_occupancy) AS value\nFROM traffic_metrics FINAL WHERE run_id = '$run_id' AND $__timeFilter(window_start)\nGROUP BY time, metric ORDER BY time",
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "displayName": "${__field.labels.metric}",
+          "unit": "percentunit",
+          "decimals": 1,
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": 30000
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "transformations": []
+    },
+    {
+      "id": 12,
+      "title": "Sistem",
+      "type": "row",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 42,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 13,
+      "title": "Uçtan uca gecikme (ortalama)",
+      "description": "SUMO ölçümünden kararın uygulanmasına kadar. Karar yoksa boştur.",
+      "type": "stat",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 43,
+        "w": 6,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT if(count() = 0, NULL, avg(end_to_end_latency)) AS v FROM signal_decisions FINAL WHERE run_id = '$run_id'",
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "graphMode": "none",
+        "colorMode": "value"
+      },
+      "transformations": []
+    },
+    {
+      "id": 14,
+      "title": "Karar gecikmesi (ortalama)",
+      "description": "SUMO ölçümünden kararın simülasyona ulaşmasına kadar",
+      "type": "stat",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 43,
+        "w": 6,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT if(count() = 0, NULL, avg(delivery_latency)) AS v FROM signal_decisions FINAL WHERE run_id = '$run_id'",
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "graphMode": "none",
+        "colorMode": "value"
+      },
+      "transformations": []
+    },
+    {
+      "id": 15,
+      "title": "Veri sürekliliği",
+      "description": "Tam pencerelerde işlenen kaydın beklenene oranı. Simülasyon saniyede kol başına 1 kayıt üretir; gerçek zaman hızındaki koşular için geçerlidir.",
+      "type": "stat",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 43,
+        "w": 6,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT sum(record_count) / sum(dateDiff('second', window_start, window_end)) AS v\nFROM traffic_metrics FINAL WHERE run_id = '$run_id'\n  AND window_start > (SELECT min(window_start) FROM traffic_metrics WHERE run_id = '$run_id')\n  AND window_end <= (SELECT max(window_start) FROM traffic_metrics WHERE run_id = '$run_id')",
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 0.95
+              },
+              {
+                "color": "green",
+                "value": 0.99
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "graphMode": "none",
+        "colorMode": "value"
+      },
+      "transformations": []
+    },
+    {
+      "id": 16,
+      "title": "Son verinin yaşı",
+      "description": "Koşu sürerken birkaç saniye olmalı; koşu bitince artar",
+      "type": "stat",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 43,
+        "w": 6,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT dateDiff('millisecond', max(last_produced_at), now64(3)) / 1000 AS v FROM traffic_metrics WHERE run_id = '$run_id'",
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 10
+              },
+              {
+                "color": "red",
+                "value": 60
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "graphMode": "none",
+        "colorMode": "value"
+      },
+      "transformations": []
+    },
+    {
+      "id": 17,
+      "title": "Akış hızı (bütün koşular)",
+      "description": "İşleme hızı, kaydın Spark'ta geçen süreye oranıdır. Yük azken gelen hıza yakındır; Spark'ın üst sınırı değildir.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 48,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "timeseries",
+          "format": 0,
+          "rawSql": "SELECT toStartOfInterval(batch_time, INTERVAL 10 SECOND) AS time,\n  sum(input_rows) / 10 AS \"Gelen kayıt/sn\",\n  sum(input_rows) / (sum(batch_duration_ms) / 1000) AS \"İşleme hızı (kayıt/sn)\"\nFROM stream_progress WHERE $__timeFilter(batch_time) GROUP BY time ORDER BY time",
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 1,
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "showPoints": "never",
+            "insertNulls": 30000
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "transformations": []
+    },
+    {
+      "id": 18,
+      "title": "Karar başına gecikme",
+      "description": "",
+      "type": "timeseries",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 48,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "timeseries",
+          "format": 0,
+          "rawSql": "SELECT applied_at AS time, delivery_latency AS \"Karar gecikmesi\", end_to_end_latency AS \"Uçtan uca\"\nFROM signal_decisions FINAL WHERE run_id = '$run_id' AND $__timeFilter(applied_at) ORDER BY time",
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 2,
+          "min": 0,
+          "custom": {
+            "drawStyle": "points",
+            "pointSize": 9,
+            "showPoints": "always"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "transformations": []
+    }
+  ]
+}

@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-23T04:27:13.091547+03:00 by Eclipse SUMO sumo 1.29.0
+<!-- generated on 2026-12-25T14:33:22.856437+03:00 by Eclipse SUMO sumo 1.29.0
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
-        <net-file value="simulation\network\bagdat.net.xml"/>
-        <route-files value="simulation\routes\main_surge_seed42.rou.xml"/>
-        <additional-files value="simulation\network\signal_plans.add.xml"/>
+        <net-file value="C:\Users\mucah\Desktop\YazLab2\simulation\network\bagdat.net.xml"/>
+        <route-files value="C:\Users\mucah\Desktop\YazLab2\simulation\routes\main_surge_seed42.rou.xml"/>
+        <additional-files value="C:\Users\mucah\Desktop\YazLab2\simulation\network\signal_plans.add.xml"/>
     </input>
 
     <output>
-        <tripinfo-output value="output\results\main_surge_fixed_42\tripinfo.xml"/>
+        <tripinfo-output value="C:\Users\mucah\Desktop\YazLab2\output\results\main_surge_fixed_42\tripinfo.xml"/>
         <tripinfo-output.write-unfinished value="true"/>
         <tripinfo-output.write-undeparted value="true"/>
     </output>
@@ -24,7 +24,7 @@
     </report>
 
     <traci_server>
-        <remote-port value="53517"/>
+        <remote-port value="49690"/>
     </traci_server>
 
     <random_number>

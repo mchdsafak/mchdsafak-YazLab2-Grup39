@@ -28,11 +28,11 @@
   "system": {
     "sent_messages": 5400,
     "failed_messages": 0,
-    "messages_per_second": 5.999373398778853,
+    "messages_per_second": 5.999273421329717,
     "max_lag": 0.0,
     "received_decisions": 4,
     "applied_decisions": 4,
-    "mean_delivery_latency": 2.019,
-    "mean_end_to_end_latency": 2.019
+    "mean_delivery_latency": 1.019,
+    "mean_end_to_end_latency": 1.01925
   }
 }

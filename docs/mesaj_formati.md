@@ -1,4 +1,4 @@
-# Kafka mesaj formatı (taslak)
+# Kafka mesaj formatı
 
 Simülasyon tarafının yazıp Spark tarafının okuyacağı verinin tanımı. Alan adı
 değişecekse önce burada değiştirilir.
@@ -10,17 +10,19 @@ değişecekse önce burada değiştirilir.
 | `traffic.raw` | Simülasyon üreticisi | Spark | `junction_id` |
 | `traffic.metrics` | Spark | Karar servisi | `junction_id` |
 | `traffic.decisions` | Karar servisi | Simülasyon (TraCI) | `junction_id` |
+| `traffic.applied` | Simülasyon üreticisi | Spark | `junction_id` |
 
 Değerler UTF-8 JSON'dur. Topic adları `config/settings.yaml` içindedir.
 
 ## Bağlantı
 
-Simülasyon Windows'ta, Docker'ın dışında çalışır. Bu yüzden Kafka'nın iki listener'ı olmalı:
+Simülasyon Compose içinde de, SUMO penceresi için bilgisayarda da çalışabilir. Bu yüzden
+Kafka'nın iki listener'ı vardır:
 
 | Kim bağlanıyor | Adres |
 |---|---|
-| Docker içindeki servisler (Spark, karar servisi) | `traffic-kafka:9092` |
-| Bilgisayardaki simülasyon üreticisi | `localhost:29092` |
+| Docker içindeki servisler | `traffic-kafka:9092` |
+| Bilgisayarda çalıştırılan simülasyon | `localhost:29092` |
 
 Üreticinin adresi `KAFKA_BOOTSTRAP_SERVERS` ortam değişkeniyle değiştirilebilir.
 
@@ -35,7 +37,7 @@ Her simülasyon saniyesinde, kavşak ve kol başına bir mesaj: 3 kavşak x 2 ko
   "approach": "main",
   "sim_time": 300.0,
   "produced_at": "2026-12-17T20:15:30.125+00:00",
-  "signal_plan": "0",
+  "signal_plan": "fixed",
   "signal_phase": 2,
   "vehicle_count": 22,
   "queue_length": 7,
@@ -63,7 +65,7 @@ Her simülasyon saniyesinde, kavşak ve kol başına bir mesaj: 3 kavşak x 2 ko
 Bu mesajları `simulation/producer.py` üretir. Örnek: `normal_fixed_42` = normal senaryo, sabit zamanlı kontrol, seed 42.
 Saniyede 6 mesaj gider; simülasyon gerçek zaman hızında çalışır.
 
-## traffic.metrics (Kişi B ile kesinleşecek)
+## traffic.metrics
 
 ```json
 {
@@ -74,12 +76,16 @@ Saniyede 6 mesaj gider; simülasyon gerçek zaman hızında çalışır.
   "window_end": "2026-12-17T20:15:40.000+00:00",
   "last_produced_at": "2026-12-17T20:15:39.980+00:00",
   "record_count": 10,
+  "signal_plan": "fixed",
+  "avg_vehicle_count": 21.6,
   "avg_queue_length": 8.4,
   "avg_speed": 4.1,
   "avg_waiting_time": 3.2,
   "avg_occupancy": 0.18
 }
 ```
+
+`signal_plan` penceredeki son plandır. `avg_speed`, pencere boyunca araç yoksa `null` olur.
 
 `last_produced_at`, penceredeki en son verinin `produced_at` değeridir. Uçtan uca
 gecikme = kararın uygulandığı an - `last_produced_at`.
@@ -111,10 +117,35 @@ Karar servisi (`control/decision_service.py`) yalnızca `run_id` içinde `_adapt
 geçen koşulara karar üretir. Mesaj yalnızca plan değişeceği zaman gönderilir.
 10 kaydın en az 8'ini içermeyen pencereleri ve tekrar gelen pencereleri atlar.
 
-## Birlikte karar verilecekler
+## traffic.applied
 
-1. Pencere süresi (öneri: 10 saniye) ve watermark
-2. Pencerenin `produced_at` ile hesaplanması; bunun için simülasyon gerçek zaman
-   hızında çalışmalı
-3. Araç başına ayrı bir `traffic.vehicles` topic'i gerekli mi (seyahat süresi
-   deney sonunda SUMO çıktısından da alınabilir)
+Simülasyonda gerçekten uygulanmış karar: `traffic.decisions` alanlarına ek olarak
+
+| Alan | Anlamı |
+|---|---|
+| `received_at` | Kararın simülasyona ulaştığı an |
+| `applied_at` | Yeni planın ışıklara uygulandığı an |
+| `applied_sim_time` | Uygulandığı simülasyon saniyesi |
+| `delivery_latency` | `received_at` - `last_produced_at` (saniye) |
+| `end_to_end_latency` | `applied_at` - `last_produced_at` (saniye) |
+
+## ClickHouse tabloları
+
+Tanımlar `spark/clickhouse/schema.sql` dosyasındadır; üçünü de Spark doldurur.
+
+| Tablo | İçerik |
+|---|---|
+| `traffic_metrics` | `traffic.metrics` pencereleri |
+| `signal_decisions` | `traffic.applied` kayıtları |
+| `stream_progress` | Spark'ın mikro grup başına kayıt sayısı ve hızı |
+
+İlk iki tablo `FINAL` ile sorgulanır: Spark bir pencereyi doldukça yeniden gönderir,
+`FINAL` yalnızca son halini verir.
+
+## Tasarım kararları
+
+- Pencere 10 saniye, watermark 30 saniyedir (`docker-compose.yml`, `.env` ile değişir).
+- Pencereler `produced_at` ile, yani gerçek zamanla hesaplanır. Bu yüzden simülasyon
+  gerçek zaman hızında çalışmalıdır.
+- Araç başına ayrı bir topic yoktur; seyahat süresi koşu sonunda SUMO'nun `tripinfo`
+  çıktısından alınır.

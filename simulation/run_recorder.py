@@ -64,9 +64,10 @@ class RunRecorder:
             key = (r["junction_id"], r["approach"])
             self.queues.setdefault(key, []).append(r["queue_length"])
 
-    def add_applied(self, decision: dict, sim_time: float, applied_at: str) -> None:
+    def add_applied(self, decision: dict, sim_time: float, applied_at: str) -> dict:
         """Gecikme iki parçadır: verinin karara dönüşüp simülasyona ulaşması
         (delivery) ve ışığın güvenle değişebileceği anın beklenmesi (toplam end_to_end).
+        Kaydedilen kararı döndürür.
         """
         produced = decision["last_produced_at"]
         self.decisions.append({
@@ -74,6 +75,7 @@ class RunRecorder:
             "delivery_latency": seconds_between(produced, decision["received_at"]),
             "end_to_end_latency": seconds_between(produced, applied_at),
         })
+        return self.decisions[-1]
 
     def save(self, sim_seconds: float, system: dict) -> dict:
         """SUMO kapandıktan sonra çağrılır (tripinfo o zaman tamamlanır)."""

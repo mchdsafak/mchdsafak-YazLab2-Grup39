@@ -28,7 +28,7 @@
   "system": {
     "sent_messages": 5400,
     "failed_messages": 0,
-    "messages_per_second": 5.999380064060091,
+    "messages_per_second": 5.999266756285436,
     "max_lag": 0.0,
     "received_decisions": 0,
     "applied_decisions": 0,

@@ -28,8 +28,8 @@
   "system": {
     "sent_messages": 5400,
     "failed_messages": 0,
-    "messages_per_second": 5.998853552432065,
-    "max_lag": 6.25,
+    "messages_per_second": 5.9995866951393255,
+    "max_lag": 0.0,
     "received_decisions": 0,
     "applied_decisions": 0,
     "mean_delivery_latency": null,

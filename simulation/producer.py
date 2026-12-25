@@ -135,7 +135,7 @@ def main() -> None:
         parser.error("--control adaptive için Kafka gerekli, --dry-run ile kullanılamaz")
 
     run_id = f"{args.scenario}_{args.control}_{args.seed}"
-    receiver = None
+    receiver = applied_sender = None
     if args.dry_run:
         sender = PrintSender()
     else:
@@ -143,11 +143,14 @@ def main() -> None:
         sender = KafkaSender(servers, kafka["topics"]["raw"])
         if adaptive:
             receiver = DecisionReceiver(servers, kafka["topics"]["decisions"], run_id)
+            # Ayrı gönderici: ölçüm mesajlarının sayısına karışmasın
+            applied_sender = KafkaSender(servers, kafka["topics"]["applied"])
 
     reader = TrafficReader(load_yaml("network.yaml"),
                            settings["measurement"]["approach_distance"])
+    results_dir = os.environ.get("RESULTS_DIR", settings["results_dir"])
     # Kafka'sız deneme, gerçek bir koşunun sonucunun üzerine yazmasın
-    recorder = None if args.dry_run else RunRecorder(ROOT / settings["results_dir"] / run_id, {
+    recorder = None if args.dry_run else RunRecorder(ROOT / results_dir / run_id, {
         "run_id": run_id, "scenario": args.scenario, "control": args.control,
         "seed": args.seed, "speed": args.speed})
     start_sumo(load_yaml("network.yaml"), simulation, args.scenario, args.seed, args.gui,
@@ -172,7 +175,8 @@ def main() -> None:
                     received += 1
                     controller.request({**decision, "received_at": now_iso()})
                 for decision in controller.step():
-                    recorder.add_applied(decision, traci.simulation.getTime(), now_iso())
+                    applied_sender.send(recorder.add_applied(
+                        decision, traci.simulation.getTime(), now_iso()))
                     print(f"{traci.simulation.getTime():.0f}. sn {decision['junction_id']}: "
                           f"{decision['previous_plan']} -> {decision['signal_plan']}", flush=True)
 
@@ -192,6 +196,7 @@ def main() -> None:
         sender.close()
         if receiver:
             receiver.close()
+            applied_sender.close()
 
     elapsed = time.monotonic() - started
     print(f"Bitti: {sim_seconds:.0f} simülasyon saniyesi, {elapsed:.1f} gerçek saniye")

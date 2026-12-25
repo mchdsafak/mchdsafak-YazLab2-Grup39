@@ -7,32 +7,32 @@
   "sim_seconds": 900.0,
   "traffic": {
     "vehicles": 555,
-    "finished": 489,
-    "unfinished": 66,
+    "finished": 492,
+    "unfinished": 63,
     "not_departed": 0,
-    "throughput_per_hour": 1956.0,
-    "mean_waiting_time": 33.08837837837838,
-    "mean_travel_time": 123.24873873873874,
-    "mean_stops": 1.5045045045045045,
-    "mean_speed": 6.886545523988601,
-    "mean_queue": 3.2931481481481484,
+    "throughput_per_hour": 1968.0,
+    "mean_waiting_time": 33.07396396396396,
+    "mean_travel_time": 123.23252252252253,
+    "mean_stops": 1.5063063063063062,
+    "mean_speed": 6.884153823551017,
+    "mean_queue": 3.2916666666666665,
     "mean_queue_by_approach": {
       "noyan/main": 1.2444444444444445,
       "noyan/side": 0.8444444444444444,
       "ethem_efendi/main": 4.661111111111111,
-      "ethem_efendi/side": 5.187777777777778,
-      "iskele/main": 5.437777777777778,
-      "iskele/side": 2.3833333333333333
+      "ethem_efendi/side": 5.1866666666666665,
+      "iskele/main": 5.507777777777778,
+      "iskele/side": 2.3055555555555554
     }
   },
   "system": {
     "sent_messages": 5400,
     "failed_messages": 0,
-    "messages_per_second": 5.998960180235699,
+    "messages_per_second": 5.999480045062898,
     "max_lag": 0.0,
     "received_decisions": 7,
     "applied_decisions": 7,
-    "mean_delivery_latency": 2.017857142857143,
-    "mean_end_to_end_latency": 3.447
+    "mean_delivery_latency": 1.011,
+    "mean_end_to_end_latency": 5.156428571428571
   }
 }
